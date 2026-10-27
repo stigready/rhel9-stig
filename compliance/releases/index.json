@@ -138,5 +138,10 @@
     "version": "0.3.49",
     "role": "rhel9_stig",
     "matrix_status": "green"
+  },
+  {
+    "version": "0.3.51",
+    "role": "rhel9_stig",
+    "matrix_status": "green"
   }
 ]

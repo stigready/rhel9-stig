@@ -223,6 +223,8 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Ensure crypto-policies is installed'' raised an error (module or templating) and was skipped; continuing
         so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_package_crypto_policies_installed | default(true)
+    | bool)
 - name: 'StigForge: refresh package facts after ''Ensure crypto-policies is installed'' installed a package'
   ansible.builtin.package_facts:
     manager: auto
@@ -315,6 +317,7 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Ensure gnutls-utils is installed'' raised an error (module or templating) and was skipped; continuing
         so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_package_gnutls_utils_installed | default(true) | bool)
 - name: 'StigForge: refresh package facts after ''Ensure gnutls-utils is installed'' installed a package'
   ansible.builtin.package_facts:
     manager: auto
@@ -343,6 +346,7 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Ensure nss-tools is installed'' raised an error (module or templating) and was skipped; continuing
         so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_package_nss_tools_installed | default(true) | bool)
 - name: 'StigForge: refresh package facts after ''Ensure nss-tools is installed'' installed a package'
   ansible.builtin.package_facts:
     manager: auto
@@ -505,6 +509,8 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Ensure rsyslog-gnutls is installed'' raised an error (module or templating) and was skipped; continuing
         so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_package_rsyslog_gnutls_installed | default(true) |
+    bool)
 - name: 'StigForge: refresh package facts after ''Ensure rsyslog-gnutls is installed'' installed a package'
   ansible.builtin.package_facts:
     manager: auto
@@ -639,6 +645,8 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Ensure policycoreutils-python-utils is installed'' raised an error (module or templating) and was
         skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_package_policycoreutils_python_utils_installed | default(true)
+    | bool)
 - name: 'StigForge: refresh package facts after ''Ensure policycoreutils-python-utils is installed'' installed a package'
   ansible.builtin.package_facts:
     manager: auto
@@ -730,6 +738,7 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Ensure s-nail is installed'' raised an error (module or templating) and was skipped; continuing so
         later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_package_s_nail_installed | default(true) | bool)
 - name: 'StigForge: refresh package facts after ''Ensure s-nail is installed'' installed a package'
   ansible.builtin.package_facts:
     manager: auto
@@ -815,6 +824,8 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Ensure openssh-clients is installed'' raised an error (module or templating) and was skipped; continuing
         so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_package_openssh_clients_installed | default(true)
+    | bool)
 - name: 'StigForge: refresh package facts after ''Ensure openssh-clients is installed'' installed a package'
   ansible.builtin.package_facts:
     manager: auto
@@ -844,6 +855,8 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Ensure openssh-server is installed'' raised an error (module or templating) and was skipped; continuing
         so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_package_openssh_server_installed | default(true) |
+    bool)
 - name: 'StigForge: refresh package facts after ''Ensure openssh-server is installed'' installed a package'
   ansible.builtin.package_facts:
     manager: auto
@@ -945,6 +958,8 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Ensure audispd-plugins is installed'' raised an error (module or templating) and was skipped; continuing
         so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_package_audispd_plugins_installed | default(true)
+    | bool)
 - name: 'StigForge: refresh package facts after ''Ensure audispd-plugins is installed'' installed a package'
   ansible.builtin.package_facts:
     manager: auto
@@ -1040,7 +1055,7 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Disable debug-shell SystemD Service - Disable service debug-shell'' raised an error (module or templating)
         and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_special_service_block | default(true) | bool)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_service_debug_shell_disabled | default(true) | bool)
 - block:
   - name: Enable rsyslog Service - Enable service rsyslog
     block:
@@ -1100,7 +1115,8 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Enable systemd-journald Service - Enable service systemd-journald'' raised an error (module or templating)
         and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_special_service_block | default(true) | bool)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_service_systemd_journald_enabled | default(true) |
+    bool)
 - block:
   - name: Disable the Automounter - Disable service autofs
     block:
@@ -1302,7 +1318,7 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Enable the OpenSSH Service - Enable service sshd'' raised an error (module or templating) and was
         skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_special_service_block | default(true) | bool)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_service_sshd_enabled | default(true) | bool)
 - block:
   - name: Enable the USBGuard Service - Enable service usbguard
     block:
@@ -7885,7 +7901,7 @@
     ansible.builtin.lineinfile:
       path: /etc/security/pwquality.conf
       create: true
-      regexp: ''
+      regexp: ^\s*enforce_for_root\s*$
       line: enforce_for_root
       state: present
     when:
@@ -13921,6 +13937,7 @@
       msg: 'StigForge: "Setting unquoted shell-style assignment of ''FirewallBackend'' to ''nftables'' in ''/etc/firewalld/firewalld.conf''"
         raised an error (module or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates the
         resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_firewalld_backend | default(true) | bool)
 - block:
   - name: Configure Accepting Router Advertisements on All IPv6 Interfaces - Set fact for sysctl paths
     ansible.builtin.set_fact:
@@ -22328,6 +22345,8 @@
     ansible.builtin.debug:
       msg: 'StigForge: "Ensure kernel module ''usb-storage'' is disabled" raised an error (module or templating) and was skipped;
         continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_kernel_module_usb_storage_disabled | default(true)
+    | bool)
 - block:
   - name: Ensure kernel module 'usb-storage' is blacklisted
     ansible.builtin.lineinfile:
@@ -22359,6 +22378,8 @@
     ansible.builtin.debug:
       msg: 'StigForge: "Ensure kernel module ''usb-storage'' is blacklisted" raised an error (module or templating) and was
         skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_kernel_module_usb_storage_disabled | default(true)
+    | bool)
 - block:
   - name: 'Add nosuid Option to /boot/efi: Check information associated to mountpoint'
     ansible.builtin.command: findmnt --fstab '/boot/efi'
@@ -27380,6 +27401,8 @@
       msg: 'StigForge: ''Disable acquiring, saving, and processing core dumps - Collect systemd Socket Units Present in the
         System'' raised an error (module or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates
         the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_service_systemd_coredump_disabled | default(true)
+    | bool)
 - block:
   - name: Disable acquiring, saving, and processing core dumps - Ensure systemd-coredump.socket is Masked
     ansible.builtin.systemd:
@@ -27407,6 +27430,8 @@
       msg: 'StigForge: ''Disable acquiring, saving, and processing core dumps - Ensure systemd-coredump.socket is Masked''
         raised an error (module or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates the
         resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_service_systemd_coredump_disabled | default(true)
+    | bool)
 - block:
   - name: Disable core dump backtraces - Search for a section in files
     ansible.builtin.find:

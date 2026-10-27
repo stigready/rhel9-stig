@@ -82,6 +82,7 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Uninstall telnet-server Package: Ensure telnet-server is removed'' raised an error (module or templating)
         and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_package_telnet_server_removed | default(true) | bool)
 - block:
   - name: 'Uninstall tftp-server Package: Ensure tftp-server is removed'
     ansible.builtin.package:
@@ -107,6 +108,7 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Uninstall tftp-server Package: Ensure tftp-server is removed'' raised an error (module or templating)
         and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_package_tftp_server_removed | default(true) | bool)
 - block:
   - name: Configure BIND to use System Crypto Policy - Check BIND configuration file exists
     ansible.builtin.stat:

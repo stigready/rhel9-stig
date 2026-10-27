@@ -21,6 +21,7 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Ensure rng-tools is installed'' raised an error (module or templating) and was skipped; continuing
         so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_package_rng_tools_installed | default(true) | bool)
 - name: 'StigForge: refresh package facts after ''Ensure rng-tools is installed'' installed a package'
   ansible.builtin.package_facts:
     manager: auto
@@ -79,6 +80,7 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Uninstall nfs-utils Package: Ensure nfs-utils is removed'' raised an error (module or templating)
         and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_package_nfs_utils_removed | default(true) | bool)
 - block:
   - name: Get rules groups
     ansible.builtin.shell: 'set -o pipefail
@@ -566,6 +568,8 @@
     ansible.builtin.debug:
       msg: 'StigForge: "Ensure kernel module ''firewire-core'' is disabled" raised an error (module or templating) and was
         skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_kernel_module_firewire_core_disabled | default(true)
+    | bool)
 - block:
   - name: Ensure kernel module 'firewire-core' is blacklisted
     ansible.builtin.lineinfile:
@@ -591,6 +595,8 @@
     ansible.builtin.debug:
       msg: 'StigForge: "Ensure kernel module ''firewire-core'' is blacklisted" raised an error (module or templating) and
         was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_kernel_module_firewire_core_disabled | default(true)
+    | bool)
 - block:
   - name: Ensure kernel module 'tipc' is disabled
     ansible.builtin.lineinfile:
