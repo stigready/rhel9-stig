@@ -1,4 +1,5 @@
 ---
+# Phase B pilot - lockdown-style prelude.
 - name: Assert supported RHEL family (RHEL / Rocky / Alma 9)
   ansible.builtin.assert:
     that:

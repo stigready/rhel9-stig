@@ -1,4 +1,4 @@
-# Cloud-AMI policy exemptions (same scoring denominator as factory)
+# Role scoring exemptions from the Cloud-AMI policy
 auditd_audispd_configure_remote_server
 auditd_offload_logs
 configure_opensc_card_drivers

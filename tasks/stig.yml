@@ -1,5 +1,5 @@
 # Source: ComplianceAsCode/content - BSD-3-Clause
-# Phase B: severity folders Cat1/2/3 ([role-layout-redhat.md](../../docs/role-layout-redhat.md))
+# Phase B: severity folders Cat1/2/3
 ---
 - name: 'StigForge: gather package facts before any rule reads them'
   ansible.builtin.package_facts:

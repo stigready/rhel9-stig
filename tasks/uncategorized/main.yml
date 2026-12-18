@@ -2,1197 +2,1478 @@
 # Imported by StigForge; cloud-breaker tasks stripped per policy/cloud-ami.yml
 ---
 - block:
-  - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Set fact for sysctl paths
-    ansible.builtin.set_fact:
-      sysctl_paths:
-      - /etc/sysctl.d/
-      - /run/sysctl.d/
-      - /usr/local/lib/sysctl.d/
-    when: '"kernel-core" in ansible_facts.packages'
-    tags:
-    - CCE-84000-9
-    - DISA-STIG-RHEL-09-253025
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5(3)(a)
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_conf_all_log_martians
-    - unknown_severity
+    - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Set fact for sysctl paths
+      ansible.builtin.set_fact:
+        sysctl_paths:
+          - /etc/sysctl.d/
+          - /run/sysctl.d/
+          - /usr/local/lib/sysctl.d/
+      when: '"kernel-core" in ansible_facts.packages'
+      tags:
+        - CCE-84000-9
+        - DISA-STIG-RHEL-09-253025
+        - NIST-800-171-03.03.02
+        - NIST-800-171-03.04.02
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5(3)(a)
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_conf_all_log_martians
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Set
-      fact for sysctl paths'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Set fact for sysctl paths''
-        raised an error (module or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates the
-        resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_all_log_martians | default(true)
-    | bool)
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces
+        - Set fact for sysctl paths'' (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_all_log_martians
+    | default(true) | bool)
 - block:
-  - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Find all files that contain net.ipv4.conf.all.log_martians
-    ansible.builtin.shell:
-      cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*net.ipv4.conf.all.log_martians\s*=\s*.*$'
-    register: find_all_values
-    check_mode: false
-    changed_when: false
-    failed_when: false
-    when: '"kernel-core" in ansible_facts.packages'
-    tags:
-    - CCE-84000-9
-    - DISA-STIG-RHEL-09-253025
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5(3)(a)
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_conf_all_log_martians
-    - unknown_severity
+    - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Find all files that contain
+        net.ipv4.conf.all.log_martians
+      ansible.builtin.shell:
+        cmd: 'set -o pipefail
+
+          find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*net.ipv4.conf.all.log_martians\s*=\s*.*$'''
+        executable: /bin/bash
+      register: find_all_values
+      check_mode: false
+      changed_when: false
+      failed_when: false
+      when: '"kernel-core" in ansible_facts.packages'
+      tags:
+        - CCE-84000-9
+        - DISA-STIG-RHEL-09-253025
+        - NIST-800-171-03.03.02
+        - NIST-800-171-03.04.02
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5(3)(a)
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_conf_all_log_martians
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Find
-      all files that contain net.ipv4.conf.all.log_martians'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Find all files that contain
-        net.ipv4.conf.all.log_martians'' raised an error (module or templating) and was skipped; continuing so later rules
-        still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_all_log_martians | default(true)
-    | bool)
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces
+        - Find all files that contain net.ipv4.conf.all.log_martians'' (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_all_log_martians
+    | default(true) | bool)
 - block:
-  - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Find all files that set net.ipv4.conf.all.log_martians
-      to correct value
-    ansible.builtin.shell:
-      cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*net.ipv4.conf.all.log_martians\s*=\s*{{
-        sysctl_net_ipv4_conf_all_log_martians_value }}$'
-    register: find_correct_value
-    check_mode: false
-    changed_when: false
-    failed_when: false
-    when: '"kernel-core" in ansible_facts.packages'
-    tags:
-    - CCE-84000-9
-    - DISA-STIG-RHEL-09-253025
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5(3)(a)
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_conf_all_log_martians
-    - unknown_severity
+    - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Find all files that set net.ipv4.conf.all.log_martians
+        to correct value
+      ansible.builtin.shell:
+        cmd: 'set -o pipefail
+
+          find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*net.ipv4.conf.all.log_martians\s*=\s*{{
+          sysctl_net_ipv4_conf_all_log_martians_value }}$'''
+        executable: /bin/bash
+      register: find_correct_value
+      check_mode: false
+      changed_when: false
+      failed_when: false
+      when: '"kernel-core" in ansible_facts.packages'
+      tags:
+        - CCE-84000-9
+        - DISA-STIG-RHEL-09-253025
+        - NIST-800-171-03.03.02
+        - NIST-800-171-03.04.02
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5(3)(a)
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_conf_all_log_martians
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Find
-      all files that set net.ipv4.conf.all.log_martians to correct value'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Find all files that set net.ipv4.conf.all.log_martians
-        to correct value'' raised an error (module or templating) and was skipped; continuing so later rules still run. OpenSCAP
-        evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_all_log_martians | default(true)
-    | bool)
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces
+        - Find all files that set net.ipv4.conf.all.log_martians to correct value'' (recorded; OpenSCAP is the
+        score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_all_log_martians
+    | default(true) | bool)
 - block:
-  - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Comment out any occurrences of net.ipv4.conf.all.log_martians
-      from config files
-    ansible.builtin.replace:
-      path: '{{ item | split(":") | first }}'
-      regexp: ^[\s]*net.ipv4.conf.all.log_martians
-      replace: '#net.ipv4.conf.all.log_martians'
-    loop: '{{ find_all_values.stdout_lines }}'
-    when:
-    - '"kernel-core" in ansible_facts.packages'
-    - find_correct_value.stdout_lines | length == 0 or find_all_values.stdout_lines | length > find_correct_value.stdout_lines
-      | length
-    tags:
-    - CCE-84000-9
-    - DISA-STIG-RHEL-09-253025
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5(3)(a)
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_conf_all_log_martians
-    - unknown_severity
+    - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Comment out any occurrences
+        of net.ipv4.conf.all.log_martians from config files
+      ansible.builtin.replace:
+        path: '{{ item | split(":") | first }}'
+        regexp: ^[\s]*net.ipv4.conf.all.log_martians
+        replace: '#net.ipv4.conf.all.log_martians'
+      loop: '{{ find_all_values.stdout_lines }}'
+      when:
+        - '"kernel-core" in ansible_facts.packages'
+        - find_correct_value.stdout_lines | length == 0 or find_all_values.stdout_lines | length > find_correct_value.stdout_lines
+          | length
+      tags:
+        - CCE-84000-9
+        - DISA-STIG-RHEL-09-253025
+        - NIST-800-171-03.03.02
+        - NIST-800-171-03.04.02
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5(3)(a)
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_conf_all_log_martians
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Comment
-      out any occurrences of net.ipv4.conf.all.log_martians from config files'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Comment out any occurrences
-        of net.ipv4.conf.all.log_martians from config files'' raised an error (module or templating) and was skipped; continuing
-        so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_all_log_martians | default(true)
-    | bool)
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces
+        - Comment out any occurrences of net.ipv4.conf.all.log_martians from config files'' (recorded; OpenSCAP
+        is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_all_log_martians
+    | default(true) | bool)
 - block:
-  - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Comment out any occurrences of net.ipv4.conf.all.log_martians
-      from /etc/sysctl.conf
-    ansible.builtin.replace:
-      path: '{{ item }}'
-      regexp: ^[\s]*net.ipv4.conf.all.log_martians
-      replace: '#net.ipv4.conf.all.log_martians'
-    with_fileglob:
-    - /etc/sysctl.conf
-    when: '"kernel-core" in ansible_facts.packages'
-    tags:
-    - CCE-84000-9
-    - DISA-STIG-RHEL-09-253025
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5(3)(a)
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_conf_all_log_martians
-    - unknown_severity
+    - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Check if /etc/sysctl.conf
+        exists
+      ansible.builtin.stat:
+        path: /etc/sysctl.conf
+      register: sysctl_conf_stat
+      when: '"kernel-core" in ansible_facts.packages'
+      tags:
+        - CCE-84000-9
+        - DISA-STIG-RHEL-09-253025
+        - NIST-800-171-03.03.02
+        - NIST-800-171-03.04.02
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5(3)(a)
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_conf_all_log_martians
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Comment
-      out any occurrences of net.ipv4.conf.all.log_martians from /etc/sysctl.conf'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Comment out any occurrences
-        of net.ipv4.conf.all.log_martians from /etc/sysctl.conf'' raised an error (module or templating) and was skipped;
-        continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_all_log_martians | default(true)
-    | bool)
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces
+        - Check if /etc/sysctl.conf exists'' (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_all_log_martians
+    | default(true) | bool)
 - block:
-  - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Ensure sysctl net.ipv4.conf.all.log_martians
-      is set
-    ansible.posix.sysctl:
-      name: net.ipv4.conf.all.log_martians
-      value: '{{ sysctl_net_ipv4_conf_all_log_martians_value }}'
-      sysctl_file: /etc/sysctl.d/net_ipv4_conf_all_log_martians.conf
-      state: present
-      reload: true
-    when: '"kernel-core" in ansible_facts.packages'
-    tags:
-    - CCE-84000-9
-    - DISA-STIG-RHEL-09-253025
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5(3)(a)
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_conf_all_log_martians
-    - unknown_severity
+    - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Comment out any occurrences
+        of net.ipv4.conf.all.log_martians from /etc/sysctl.conf
+      ansible.builtin.replace:
+        path: /etc/sysctl.conf
+        regexp: ^[\s]*net.ipv4.conf.all.log_martians
+        replace: '#net.ipv4.conf.all.log_martians'
+      when:
+        - '"kernel-core" in ansible_facts.packages'
+        - (sysctl_conf_stat is not skipped and sysctl_conf_stat.stat.exists)
+      tags:
+        - CCE-84000-9
+        - DISA-STIG-RHEL-09-253025
+        - NIST-800-171-03.03.02
+        - NIST-800-171-03.04.02
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5(3)(a)
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_conf_all_log_martians
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Ensure
-      sysctl net.ipv4.conf.all.log_martians is set'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Ensure sysctl net.ipv4.conf.all.log_martians
-        is set'' raised an error (module or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates
-        the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_all_log_martians | default(true)
-    | bool)
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces
+        - Comment out any occurrences of net.ipv4.conf.all.log_martians from /etc/sysctl.conf'' (recorded; OpenSCAP
+        is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_all_log_martians
+    | default(true) | bool)
 - block:
-  - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Set fact for sysctl paths
-    ansible.builtin.set_fact:
-      sysctl_paths:
-      - /etc/sysctl.d/
-      - /run/sysctl.d/
-      - /usr/local/lib/sysctl.d/
-    when: '"kernel-core" in ansible_facts.packages'
-    tags:
-    - CCE-84014-0
-    - DISA-STIG-RHEL-09-253030
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5(3)(a)
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_conf_default_log_martians
-    - unknown_severity
+    - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Ensure sysctl net.ipv4.conf.all.log_martians
+        is set
+      ansible.posix.sysctl:
+        name: net.ipv4.conf.all.log_martians
+        value: '{{ sysctl_net_ipv4_conf_all_log_martians_value }}'
+        sysctl_file: /etc/sysctl.d/net_ipv4_conf_all_log_martians.conf
+        state: present
+        reload: true
+      when: '"kernel-core" in ansible_facts.packages'
+      tags:
+        - CCE-84000-9
+        - DISA-STIG-RHEL-09-253025
+        - NIST-800-171-03.03.02
+        - NIST-800-171-03.04.02
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5(3)(a)
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_conf_all_log_martians
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default
-      - Set fact for sysctl paths'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Set fact for sysctl
-        paths'' raised an error (module or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates
-        the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_default_log_martians | default(true)
-    | bool)
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces
+        - Ensure sysctl net.ipv4.conf.all.log_martians is set'' (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_all_log_martians
+    | default(true) | bool)
 - block:
-  - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Find all files that contain net.ipv4.conf.default.log_martians
-    ansible.builtin.shell:
-      cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*net.ipv4.conf.default.log_martians\s*=\s*.*$'
-    register: find_all_values
-    check_mode: false
-    changed_when: false
-    failed_when: false
-    when: '"kernel-core" in ansible_facts.packages'
-    tags:
-    - CCE-84014-0
-    - DISA-STIG-RHEL-09-253030
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5(3)(a)
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_conf_default_log_martians
-    - unknown_severity
+    - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Set fact for sysctl
+        paths
+      ansible.builtin.set_fact:
+        sysctl_paths:
+          - /etc/sysctl.d/
+          - /run/sysctl.d/
+          - /usr/local/lib/sysctl.d/
+      when: '"kernel-core" in ansible_facts.packages'
+      tags:
+        - CCE-84014-0
+        - DISA-STIG-RHEL-09-253030
+        - NIST-800-171-03.03.02
+        - NIST-800-171-03.04.02
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5(3)(a)
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_conf_default_log_martians
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default
-      - Find all files that contain net.ipv4.conf.default.log_martians'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Find all files
-        that contain net.ipv4.conf.default.log_martians'' raised an error (module or templating) and was skipped; continuing
-        so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_default_log_martians | default(true)
-    | bool)
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces
+        by Default - Set fact for sysctl paths'' (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_default_log_martians
+    | default(true) | bool)
 - block:
-  - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Find all files that set net.ipv4.conf.default.log_martians
-      to correct value
-    ansible.builtin.shell:
-      cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*net.ipv4.conf.default.log_martians\s*=\s*{{
-        sysctl_net_ipv4_conf_default_log_martians_value }}$'
-    register: find_correct_value
-    check_mode: false
-    changed_when: false
-    failed_when: false
-    when: '"kernel-core" in ansible_facts.packages'
-    tags:
-    - CCE-84014-0
-    - DISA-STIG-RHEL-09-253030
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5(3)(a)
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_conf_default_log_martians
-    - unknown_severity
+    - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Find all files
+        that contain net.ipv4.conf.default.log_martians
+      ansible.builtin.shell:
+        cmd: 'set -o pipefail
+
+          find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*net.ipv4.conf.default.log_martians\s*=\s*.*$'''
+        executable: /bin/bash
+      register: find_all_values
+      check_mode: false
+      changed_when: false
+      failed_when: false
+      when: '"kernel-core" in ansible_facts.packages'
+      tags:
+        - CCE-84014-0
+        - DISA-STIG-RHEL-09-253030
+        - NIST-800-171-03.03.02
+        - NIST-800-171-03.04.02
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5(3)(a)
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_conf_default_log_martians
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default
-      - Find all files that set net.ipv4.conf.default.log_martians to correct value'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Find all files
-        that set net.ipv4.conf.default.log_martians to correct value'' raised an error (module or templating) and was skipped;
-        continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_default_log_martians | default(true)
-    | bool)
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces
+        by Default - Find all files that contain net.ipv4.conf.default.log_martians'' (recorded; OpenSCAP is the
+        score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_default_log_martians
+    | default(true) | bool)
 - block:
-  - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Comment out any occurrences of
-      net.ipv4.conf.default.log_martians from config files
-    ansible.builtin.replace:
-      path: '{{ item | split(":") | first }}'
-      regexp: ^[\s]*net.ipv4.conf.default.log_martians
-      replace: '#net.ipv4.conf.default.log_martians'
-    loop: '{{ find_all_values.stdout_lines }}'
-    when:
-    - '"kernel-core" in ansible_facts.packages'
-    - find_correct_value.stdout_lines | length == 0 or find_all_values.stdout_lines | length > find_correct_value.stdout_lines
-      | length
-    tags:
-    - CCE-84014-0
-    - DISA-STIG-RHEL-09-253030
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5(3)(a)
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_conf_default_log_martians
-    - unknown_severity
+    - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Find all files
+        that set net.ipv4.conf.default.log_martians to correct value
+      ansible.builtin.shell:
+        cmd: 'set -o pipefail
+
+          find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*net.ipv4.conf.default.log_martians\s*=\s*{{
+          sysctl_net_ipv4_conf_default_log_martians_value }}$'''
+        executable: /bin/bash
+      register: find_correct_value
+      check_mode: false
+      changed_when: false
+      failed_when: false
+      when: '"kernel-core" in ansible_facts.packages'
+      tags:
+        - CCE-84014-0
+        - DISA-STIG-RHEL-09-253030
+        - NIST-800-171-03.03.02
+        - NIST-800-171-03.04.02
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5(3)(a)
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_conf_default_log_martians
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default
-      - Comment out any occurrences of net.ipv4.conf.default.log_martians from config files'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Comment out any
-        occurrences of net.ipv4.conf.default.log_martians from config files'' raised an error (module or templating) and was
-        skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_default_log_martians | default(true)
-    | bool)
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces
+        by Default - Find all files that set net.ipv4.conf.default.log_martians to correct value'' (recorded;
+        OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_default_log_martians
+    | default(true) | bool)
 - block:
-  - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Comment out any occurrences of
-      net.ipv4.conf.default.log_martians from /etc/sysctl.conf
-    ansible.builtin.replace:
-      path: '{{ item }}'
-      regexp: ^[\s]*net.ipv4.conf.default.log_martians
-      replace: '#net.ipv4.conf.default.log_martians'
-    with_fileglob:
-    - /etc/sysctl.conf
-    when: '"kernel-core" in ansible_facts.packages'
-    tags:
-    - CCE-84014-0
-    - DISA-STIG-RHEL-09-253030
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5(3)(a)
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_conf_default_log_martians
-    - unknown_severity
+    - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Comment out any
+        occurrences of net.ipv4.conf.default.log_martians from config files
+      ansible.builtin.replace:
+        path: '{{ item | split(":") | first }}'
+        regexp: ^[\s]*net.ipv4.conf.default.log_martians
+        replace: '#net.ipv4.conf.default.log_martians'
+      loop: '{{ find_all_values.stdout_lines }}'
+      when:
+        - '"kernel-core" in ansible_facts.packages'
+        - find_correct_value.stdout_lines | length == 0 or find_all_values.stdout_lines | length > find_correct_value.stdout_lines
+          | length
+      tags:
+        - CCE-84014-0
+        - DISA-STIG-RHEL-09-253030
+        - NIST-800-171-03.03.02
+        - NIST-800-171-03.04.02
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5(3)(a)
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_conf_default_log_martians
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default
-      - Comment out any occurrences of net.ipv4.conf.default.log_martians from /etc/sysctl.conf'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Comment out any
-        occurrences of net.ipv4.conf.default.log_martians from /etc/sysctl.conf'' raised an error (module or templating) and
-        was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_default_log_martians | default(true)
-    | bool)
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces
+        by Default - Comment out any occurrences of net.ipv4.conf.default.log_martians from config files'' (recorded;
+        OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_default_log_martians
+    | default(true) | bool)
 - block:
-  - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Ensure sysctl net.ipv4.conf.default.log_martians
-      is set
-    ansible.posix.sysctl:
-      name: net.ipv4.conf.default.log_martians
-      value: '{{ sysctl_net_ipv4_conf_default_log_martians_value }}'
-      sysctl_file: /etc/sysctl.d/net_ipv4_conf_default_log_martians.conf
-      state: present
-      reload: true
-    when: '"kernel-core" in ansible_facts.packages'
-    tags:
-    - CCE-84014-0
-    - DISA-STIG-RHEL-09-253030
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5(3)(a)
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_conf_default_log_martians
-    - unknown_severity
+    - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Check if /etc/sysctl.conf
+        exists
+      ansible.builtin.stat:
+        path: /etc/sysctl.conf
+      register: sysctl_conf_stat
+      when: '"kernel-core" in ansible_facts.packages'
+      tags:
+        - CCE-84014-0
+        - DISA-STIG-RHEL-09-253030
+        - NIST-800-171-03.03.02
+        - NIST-800-171-03.04.02
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5(3)(a)
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_conf_default_log_martians
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default
-      - Ensure sysctl net.ipv4.conf.default.log_martians is set'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Ensure sysctl
-        net.ipv4.conf.default.log_martians is set'' raised an error (module or templating) and was skipped; continuing so
-        later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_default_log_martians | default(true)
-    | bool)
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces
+        by Default - Check if /etc/sysctl.conf exists'' (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_default_log_martians
+    | default(true) | bool)
 - block:
-  - name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Set fact for sysctl paths
-    ansible.builtin.set_fact:
-      sysctl_paths:
-      - /etc/sysctl.d/
-      - /run/sysctl.d/
-      - /usr/local/lib/sysctl.d/
-    when: '"kernel-core" in ansible_facts.packages'
-    tags:
-    - CCE-84015-7
-    - DISA-STIG-RHEL-09-253060
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5
-    - PCI-DSS-Req-1.4.3
-    - PCI-DSSv4-1.4
-    - PCI-DSSv4-1.4.2
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
-    - unknown_severity
+    - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Comment out any
+        occurrences of net.ipv4.conf.default.log_martians from /etc/sysctl.conf
+      ansible.builtin.replace:
+        path: /etc/sysctl.conf
+        regexp: ^[\s]*net.ipv4.conf.default.log_martians
+        replace: '#net.ipv4.conf.default.log_martians'
+      when:
+        - '"kernel-core" in ansible_facts.packages'
+        - (sysctl_conf_stat is not skipped and sysctl_conf_stat.stat.exists)
+      tags:
+        - CCE-84014-0
+        - DISA-STIG-RHEL-09-253030
+        - NIST-800-171-03.03.02
+        - NIST-800-171-03.04.02
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5(3)(a)
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_conf_default_log_martians
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces
-      - Set fact for sysctl paths'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Set fact for sysctl
-        paths'' raised an error (module or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates
-        the resulting system state independently.'
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces
+        by Default - Comment out any occurrences of net.ipv4.conf.default.log_martians from /etc/sysctl.conf''
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_default_log_martians
+    | default(true) | bool)
+- block:
+    - name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default - Ensure sysctl net.ipv4.conf.default.log_martians
+        is set
+      ansible.posix.sysctl:
+        name: net.ipv4.conf.default.log_martians
+        value: '{{ sysctl_net_ipv4_conf_default_log_martians_value }}'
+        sysctl_file: /etc/sysctl.d/net_ipv4_conf_default_log_martians.conf
+        state: present
+        reload: true
+      when: '"kernel-core" in ansible_facts.packages'
+      tags:
+        - CCE-84014-0
+        - DISA-STIG-RHEL-09-253030
+        - NIST-800-171-03.03.02
+        - NIST-800-171-03.04.02
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5(3)(a)
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_conf_default_log_martians
+        - unknown_severity
+  rescue:
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces
+        by Default - Ensure sysctl net.ipv4.conf.default.log_martians is set'' (recorded; OpenSCAP is the score
+        gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_conf_default_log_martians
+    | default(true) | bool)
+- block:
+    - name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Set fact for sysctl
+        paths
+      ansible.builtin.set_fact:
+        sysctl_paths:
+          - /etc/sysctl.d/
+          - /run/sysctl.d/
+          - /usr/local/lib/sysctl.d/
+      when: '"kernel-core" in ansible_facts.packages'
+      tags:
+        - CCE-84015-7
+        - DISA-STIG-RHEL-09-253060
+        - NIST-800-171-03.04.02
+        - NIST-800-171-03.15.01
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5
+        - PCI-DSS-Req-1.4.3
+        - PCI-DSSv4-1.4
+        - PCI-DSSv4-1.4.2
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+        - unknown_severity
+  rescue:
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses
+        on IPv4 Interfaces - Set fact for sysctl paths'' (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
   when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_icmp_ignore_bogus_error_responses
     | default(true) | bool)
 - block:
-  - name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Find all files that contain net.ipv4.icmp_ignore_bogus_error_responses
-    ansible.builtin.shell:
-      cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*net.ipv4.icmp_ignore_bogus_error_responses\s*=\s*.*$'
-    register: find_all_values
-    check_mode: false
-    changed_when: false
-    failed_when: false
-    when: '"kernel-core" in ansible_facts.packages'
-    tags:
-    - CCE-84015-7
-    - DISA-STIG-RHEL-09-253060
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5
-    - PCI-DSS-Req-1.4.3
-    - PCI-DSSv4-1.4
-    - PCI-DSSv4-1.4.2
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
-    - unknown_severity
+    - name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Find all files that
+        contain net.ipv4.icmp_ignore_bogus_error_responses
+      ansible.builtin.shell:
+        cmd: 'set -o pipefail
+
+          find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*net.ipv4.icmp_ignore_bogus_error_responses\s*=\s*.*$'''
+        executable: /bin/bash
+      register: find_all_values
+      check_mode: false
+      changed_when: false
+      failed_when: false
+      when: '"kernel-core" in ansible_facts.packages'
+      tags:
+        - CCE-84015-7
+        - DISA-STIG-RHEL-09-253060
+        - NIST-800-171-03.04.02
+        - NIST-800-171-03.15.01
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5
+        - PCI-DSS-Req-1.4.3
+        - PCI-DSSv4-1.4
+        - PCI-DSSv4-1.4.2
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces
-      - Find all files that contain net.ipv4.icmp_ignore_bogus_error_responses'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Find all files
-        that contain net.ipv4.icmp_ignore_bogus_error_responses'' raised an error (module or templating) and was skipped;
-        continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses
+        on IPv4 Interfaces - Find all files that contain net.ipv4.icmp_ignore_bogus_error_responses'' (recorded;
+        OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
   when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_icmp_ignore_bogus_error_responses
     | default(true) | bool)
 - block:
-  - name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Find all files that set net.ipv4.icmp_ignore_bogus_error_responses
-      to correct value
-    ansible.builtin.shell:
-      cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*net.ipv4.icmp_ignore_bogus_error_responses\s*=\s*{{
-        sysctl_net_ipv4_icmp_ignore_bogus_error_responses_value }}$'
-    register: find_correct_value
-    check_mode: false
-    changed_when: false
-    failed_when: false
-    when: '"kernel-core" in ansible_facts.packages'
-    tags:
-    - CCE-84015-7
-    - DISA-STIG-RHEL-09-253060
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5
-    - PCI-DSS-Req-1.4.3
-    - PCI-DSSv4-1.4
-    - PCI-DSSv4-1.4.2
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
-    - unknown_severity
+    - name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Find all files that
+        set net.ipv4.icmp_ignore_bogus_error_responses to correct value
+      ansible.builtin.shell:
+        cmd: 'set -o pipefail
+
+          find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*net.ipv4.icmp_ignore_bogus_error_responses\s*=\s*{{
+          sysctl_net_ipv4_icmp_ignore_bogus_error_responses_value }}$'''
+        executable: /bin/bash
+      register: find_correct_value
+      check_mode: false
+      changed_when: false
+      failed_when: false
+      when: '"kernel-core" in ansible_facts.packages'
+      tags:
+        - CCE-84015-7
+        - DISA-STIG-RHEL-09-253060
+        - NIST-800-171-03.04.02
+        - NIST-800-171-03.15.01
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5
+        - PCI-DSS-Req-1.4.3
+        - PCI-DSSv4-1.4
+        - PCI-DSSv4-1.4.2
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces
-      - Find all files that set net.ipv4.icmp_ignore_bogus_error_responses to correct value'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Find all files
-        that set net.ipv4.icmp_ignore_bogus_error_responses to correct value'' raised an error (module or templating) and
-        was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses
+        on IPv4 Interfaces - Find all files that set net.ipv4.icmp_ignore_bogus_error_responses to correct value''
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
   when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_icmp_ignore_bogus_error_responses
     | default(true) | bool)
 - block:
-  - name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Comment out any occurrences of
-      net.ipv4.icmp_ignore_bogus_error_responses from config files
-    ansible.builtin.replace:
-      path: '{{ item | split(":") | first }}'
-      regexp: ^[\s]*net.ipv4.icmp_ignore_bogus_error_responses
-      replace: '#net.ipv4.icmp_ignore_bogus_error_responses'
-    loop: '{{ find_all_values.stdout_lines }}'
-    when:
-    - '"kernel-core" in ansible_facts.packages'
-    - find_correct_value.stdout_lines | length == 0 or find_all_values.stdout_lines | length > find_correct_value.stdout_lines
-      | length
-    tags:
-    - CCE-84015-7
-    - DISA-STIG-RHEL-09-253060
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5
-    - PCI-DSS-Req-1.4.3
-    - PCI-DSSv4-1.4
-    - PCI-DSSv4-1.4.2
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
-    - unknown_severity
+    - name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Comment out any
+        occurrences of net.ipv4.icmp_ignore_bogus_error_responses from config files
+      ansible.builtin.replace:
+        path: '{{ item | split(":") | first }}'
+        regexp: ^[\s]*net.ipv4.icmp_ignore_bogus_error_responses
+        replace: '#net.ipv4.icmp_ignore_bogus_error_responses'
+      loop: '{{ find_all_values.stdout_lines }}'
+      when:
+        - '"kernel-core" in ansible_facts.packages'
+        - find_correct_value.stdout_lines | length == 0 or find_all_values.stdout_lines | length > find_correct_value.stdout_lines
+          | length
+      tags:
+        - CCE-84015-7
+        - DISA-STIG-RHEL-09-253060
+        - NIST-800-171-03.04.02
+        - NIST-800-171-03.15.01
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5
+        - PCI-DSS-Req-1.4.3
+        - PCI-DSSv4-1.4
+        - PCI-DSSv4-1.4.2
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces
-      - Comment out any occurrences of net.ipv4.icmp_ignore_bogus_error_responses from config files'' (OpenSCAP is the score
-      gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Comment out any
-        occurrences of net.ipv4.icmp_ignore_bogus_error_responses from config files'' raised an error (module or templating)
-        and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses
+        on IPv4 Interfaces - Comment out any occurrences of net.ipv4.icmp_ignore_bogus_error_responses from config
+        files'' (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
   when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_icmp_ignore_bogus_error_responses
     | default(true) | bool)
 - block:
-  - name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Comment out any occurrences of
-      net.ipv4.icmp_ignore_bogus_error_responses from /etc/sysctl.conf
-    ansible.builtin.replace:
-      path: '{{ item }}'
-      regexp: ^[\s]*net.ipv4.icmp_ignore_bogus_error_responses
-      replace: '#net.ipv4.icmp_ignore_bogus_error_responses'
-    with_fileglob:
-    - /etc/sysctl.conf
-    when: '"kernel-core" in ansible_facts.packages'
-    tags:
-    - CCE-84015-7
-    - DISA-STIG-RHEL-09-253060
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5
-    - PCI-DSS-Req-1.4.3
-    - PCI-DSSv4-1.4
-    - PCI-DSSv4-1.4.2
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
-    - unknown_severity
+    - name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Check if /etc/sysctl.conf
+        exists
+      ansible.builtin.stat:
+        path: /etc/sysctl.conf
+      register: sysctl_conf_stat
+      when: '"kernel-core" in ansible_facts.packages'
+      tags:
+        - CCE-84015-7
+        - DISA-STIG-RHEL-09-253060
+        - NIST-800-171-03.04.02
+        - NIST-800-171-03.15.01
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5
+        - PCI-DSS-Req-1.4.3
+        - PCI-DSSv4-1.4
+        - PCI-DSSv4-1.4.2
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces
-      - Comment out any occurrences of net.ipv4.icmp_ignore_bogus_error_responses from /etc/sysctl.conf'' (OpenSCAP is the
-      score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Comment out any
-        occurrences of net.ipv4.icmp_ignore_bogus_error_responses from /etc/sysctl.conf'' raised an error (module or templating)
-        and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses
+        on IPv4 Interfaces - Check if /etc/sysctl.conf exists'' (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
   when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_icmp_ignore_bogus_error_responses
     | default(true) | bool)
 - block:
-  - name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Ensure sysctl net.ipv4.icmp_ignore_bogus_error_responses
-      is set
-    ansible.posix.sysctl:
-      name: net.ipv4.icmp_ignore_bogus_error_responses
-      value: '{{ sysctl_net_ipv4_icmp_ignore_bogus_error_responses_value }}'
-      sysctl_file: /etc/sysctl.d/net_ipv4_icmp_ignore_bogus_error_responses.conf
-      state: present
-      reload: true
-    when: '"kernel-core" in ansible_facts.packages'
-    tags:
-    - CCE-84015-7
-    - DISA-STIG-RHEL-09-253060
-    - NIST-800-171-3.1.20
-    - NIST-800-53-CM-7(a)
-    - NIST-800-53-CM-7(b)
-    - NIST-800-53-SC-5
-    - PCI-DSS-Req-1.4.3
-    - PCI-DSSv4-1.4
-    - PCI-DSSv4-1.4.2
-    - disable_strategy
-    - low_complexity
-    - medium_disruption
-    - reboot_required
-    - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
-    - unknown_severity
+    - name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Comment out any
+        occurrences of net.ipv4.icmp_ignore_bogus_error_responses from /etc/sysctl.conf
+      ansible.builtin.replace:
+        path: /etc/sysctl.conf
+        regexp: ^[\s]*net.ipv4.icmp_ignore_bogus_error_responses
+        replace: '#net.ipv4.icmp_ignore_bogus_error_responses'
+      when:
+        - '"kernel-core" in ansible_facts.packages'
+        - (sysctl_conf_stat is not skipped and sysctl_conf_stat.stat.exists)
+      tags:
+        - CCE-84015-7
+        - DISA-STIG-RHEL-09-253060
+        - NIST-800-171-03.04.02
+        - NIST-800-171-03.15.01
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5
+        - PCI-DSS-Req-1.4.3
+        - PCI-DSSv4-1.4
+        - PCI-DSSv4-1.4.2
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces
-      - Ensure sysctl net.ipv4.icmp_ignore_bogus_error_responses is set'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Ensure sysctl net.ipv4.icmp_ignore_bogus_error_responses
-        is set'' raised an error (module or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates
-        the resulting system state independently.'
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses
+        on IPv4 Interfaces - Comment out any occurrences of net.ipv4.icmp_ignore_bogus_error_responses from /etc/sysctl.conf''
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
   when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_icmp_ignore_bogus_error_responses
     | default(true) | bool)
 - block:
-  - name: 'Add nodev Option to /home: Check information associated to mountpoint'
-    ansible.builtin.command: findmnt --fstab '/home'
-    register: device_name
-    failed_when: device_name.rc > 1
-    changed_when: false
-    check_mode: false
-    when:
-    - ( not ( "kernel-core" in ansible_facts.packages and "bootc" in ansible_facts.packages and not "openshift-kubelet" in
-      ansible_facts.packages and "ostree" in ansible_proc_cmdline ) and not ( ansible_virtualization_type in ["docker", "lxc",
-      "openvz", "podman", "container"] ) )
-    - '"/home" in ansible_mounts | map(attribute="mount") | list'
-    tags:
-    - CCE-83871-4
-    - DISA-STIG-RHEL-09-231045
-    - configure_strategy
-    - high_disruption
-    - low_complexity
-    - mount_option_home_nodev
-    - no_reboot_needed
-    - unknown_severity
+    - name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces - Ensure sysctl net.ipv4.icmp_ignore_bogus_error_responses
+        is set
+      ansible.posix.sysctl:
+        name: net.ipv4.icmp_ignore_bogus_error_responses
+        value: '{{ sysctl_net_ipv4_icmp_ignore_bogus_error_responses_value }}'
+        sysctl_file: /etc/sysctl.d/net_ipv4_icmp_ignore_bogus_error_responses.conf
+        state: present
+        reload: true
+      when: '"kernel-core" in ansible_facts.packages'
+      tags:
+        - CCE-84015-7
+        - DISA-STIG-RHEL-09-253060
+        - NIST-800-171-03.04.02
+        - NIST-800-171-03.15.01
+        - NIST-800-172-03.04.02E
+        - NIST-800-53-CM-7(a)
+        - NIST-800-53-CM-7(b)
+        - NIST-800-53-SC-5
+        - PCI-DSS-Req-1.4.3
+        - PCI-DSSv4-1.4
+        - PCI-DSSv4-1.4.2
+        - disable_strategy
+        - low_complexity
+        - medium_disruption
+        - reboot_required
+        - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Add nodev Option to /home: Check information associated to mountpoint'' (OpenSCAP
-      is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Add nodev Option to /home: Check information associated to mountpoint'' raised an error (module or
-        templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_mount_option_home_nodev | default(true) | bool)
-- block:
-  - name: 'Add nodev Option to /home: Create mount_info dictionary variable'
-    set_fact:
-      mount_info: '{{ mount_info|default({})|combine({item.0: item.1}) }}'
-    with_together:
-    - '{{ device_name.stdout_lines[0].split() | map(''lower'') | list }}'
-    - '{{ device_name.stdout_lines[1].split() | list }}'
-    when:
-    - ( not ( "kernel-core" in ansible_facts.packages and "bootc" in ansible_facts.packages and not "openshift-kubelet" in
-      ansible_facts.packages and "ostree" in ansible_proc_cmdline ) and not ( ansible_virtualization_type in ["docker", "lxc",
-      "openvz", "podman", "container"] ) )
-    - '"/home" in ansible_mounts | map(attribute="mount") | list'
-    - device_name.stdout is defined and device_name.stdout_lines is defined
-    - (device_name.stdout | length > 0)
-    tags:
-    - CCE-83871-4
-    - DISA-STIG-RHEL-09-231045
-    - configure_strategy
-    - high_disruption
-    - low_complexity
-    - mount_option_home_nodev
-    - no_reboot_needed
-    - unknown_severity
+    - name: 'StigForge: continue after error in ''Enable Kernel Parameter to Ignore Bogus ICMP Error Responses
+        on IPv4 Interfaces - Ensure sysctl net.ipv4.icmp_ignore_bogus_error_responses is set'' (recorded; OpenSCAP
+        is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+    | default(true) | bool)
+- name: 'Isolate rule failures | Add nodev Option to /home: Check information associated to mountpoint'
+  block:
+    - name: 'Add nodev Option to /home: Check information associated to mountpoint'
+      ansible.builtin.command: findmnt --fstab '/home'
+      register: device_name
+      failed_when: device_name.rc > 1
+      changed_when: false
+      check_mode: false
+      when:
+        - ( not ( "kernel-core" in ansible_facts.packages and "bootc" in ansible_facts.packages and not "openshift-kubelet"
+          in ansible_facts.packages and "ostree" in ansible_proc_cmdline ) and not ( ansible_virtualization_type
+          in ["docker", "lxc", "openvz", "podman", "container"] ) )
+        - '"/home" in ansible_mounts | map(attribute="mount") | list'
+      tags:
+        - CCE-83871-4
+        - DISA-STIG-RHEL-09-231045
+        - NIST-800-171-03.01.02
+        - NIST-800-172-03.01.01E
+        - NIST-800-172-03.01.09E
+        - NIST-800-172-03.01.11E
+        - configure_strategy
+        - high_disruption
+        - low_complexity
+        - mount_option_home_nodev
+        - no_reboot_needed
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Add nodev Option to /home: Create mount_info dictionary variable'' (OpenSCAP
-      is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Add nodev Option to /home: Create mount_info dictionary variable'' raised an error (module or templating)
-        and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_mount_option_home_nodev | default(true) | bool)
-- block:
-  - name: 'Add nodev Option to /home: If /home not mounted, craft mount_info manually'
-    set_fact:
-      mount_info: '{{ mount_info|default({})|combine({item.0: item.1}) }}'
-    with_together:
-    - - target
-      - source
-      - fstype
-      - options
-    - - /home
-      - ''
-      - ''
-      - defaults
-    when:
-    - ( not ( "kernel-core" in ansible_facts.packages and "bootc" in ansible_facts.packages and not "openshift-kubelet" in
-      ansible_facts.packages and "ostree" in ansible_proc_cmdline ) and not ( ansible_virtualization_type in ["docker", "lxc",
-      "openvz", "podman", "container"] ) )
-    - '"/home" in ansible_mounts | map(attribute="mount") | list'
-    - ("--fstab" | length == 0)
-    - device_name.stdout is defined and device_name.stdout_lines is defined
-    - (device_name.stdout | length == 0)
-    tags:
-    - CCE-83871-4
-    - DISA-STIG-RHEL-09-231045
-    - configure_strategy
-    - high_disruption
-    - low_complexity
-    - mount_option_home_nodev
-    - no_reboot_needed
-    - unknown_severity
+    - name: 'StigForge: continue after error in ''Add nodev Option to /home: Check information associated to mountpoint''
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_mount_option_home_nodev | default(true)
+    | bool)
+- name: 'Isolate rule failures | Add nodev Option to /home: Create mount_info dictionary variable'
+  block:
+    - name: 'Add nodev Option to /home: Create mount_info dictionary variable'
+      set_fact:
+        mount_info: '{{ mount_info|default({})|combine({item.0: item.1}) }}'
+      with_together:
+        - '{{ device_name.stdout_lines[0].split() | map(''lower'') | list }}'
+        - '{{ device_name.stdout_lines[1].split() | list }}'
+      when:
+        - ( not ( "kernel-core" in ansible_facts.packages and "bootc" in ansible_facts.packages and not "openshift-kubelet"
+          in ansible_facts.packages and "ostree" in ansible_proc_cmdline ) and not ( ansible_virtualization_type
+          in ["docker", "lxc", "openvz", "podman", "container"] ) )
+        - '"/home" in ansible_mounts | map(attribute="mount") | list'
+        - device_name.stdout is defined and device_name.stdout_lines is defined
+        - (device_name.stdout | length > 0)
+      tags:
+        - CCE-83871-4
+        - DISA-STIG-RHEL-09-231045
+        - NIST-800-171-03.01.02
+        - NIST-800-172-03.01.01E
+        - NIST-800-172-03.01.09E
+        - NIST-800-172-03.01.11E
+        - configure_strategy
+        - high_disruption
+        - low_complexity
+        - mount_option_home_nodev
+        - no_reboot_needed
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Add nodev Option to /home: If /home not mounted, craft mount_info manually''
-      (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Add nodev Option to /home: If /home not mounted, craft mount_info manually'' raised an error (module
-        or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state
-        independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_mount_option_home_nodev | default(true) | bool)
-- block:
-  - name: 'Add nodev Option to /home: Make sure nodev option is part of the to /home options'
-    set_fact:
-      mount_info: '{{ mount_info | combine( {''options'':''''~(mount_info.options | default(''''))~('','' if (mount_info.options
-        | default('''')) else '''')~''nodev'' }) }}'
-    when:
-    - ( not ( "kernel-core" in ansible_facts.packages and "bootc" in ansible_facts.packages and not "openshift-kubelet" in
-      ansible_facts.packages and "ostree" in ansible_proc_cmdline ) and not ( ansible_virtualization_type in ["docker", "lxc",
-      "openvz", "podman", "container"] ) )
-    - '"/home" in ansible_mounts | map(attribute="mount") | list'
-    - mount_info is defined and "nodev" not in (mount_info.options | default(''))
-    tags:
-    - CCE-83871-4
-    - DISA-STIG-RHEL-09-231045
-    - configure_strategy
-    - high_disruption
-    - low_complexity
-    - mount_option_home_nodev
-    - no_reboot_needed
-    - unknown_severity
+    - name: 'StigForge: continue after error in ''Add nodev Option to /home: Create mount_info dictionary variable''
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_mount_option_home_nodev | default(true)
+    | bool)
+- name: 'Isolate rule failures | Add nodev Option to /home: If /home not mounted, craft mount_info manually'
+  block:
+    - name: 'Add nodev Option to /home: If /home not mounted, craft mount_info manually'
+      set_fact:
+        mount_info: '{{ mount_info|default({})|combine({item.0: item.1}) }}'
+      with_together:
+        - - target
+          - source
+          - fstype
+          - options
+        - - /home
+          - ''
+          - ''
+          - defaults
+      when:
+        - ( not ( "kernel-core" in ansible_facts.packages and "bootc" in ansible_facts.packages and not "openshift-kubelet"
+          in ansible_facts.packages and "ostree" in ansible_proc_cmdline ) and not ( ansible_virtualization_type
+          in ["docker", "lxc", "openvz", "podman", "container"] ) )
+        - '"/home" in ansible_mounts | map(attribute="mount") | list'
+        - ("--fstab" | length == 0)
+        - device_name.stdout is defined and device_name.stdout_lines is defined
+        - (device_name.stdout | length == 0)
+      tags:
+        - CCE-83871-4
+        - DISA-STIG-RHEL-09-231045
+        - NIST-800-171-03.01.02
+        - NIST-800-172-03.01.01E
+        - NIST-800-172-03.01.09E
+        - NIST-800-172-03.01.11E
+        - configure_strategy
+        - high_disruption
+        - low_complexity
+        - mount_option_home_nodev
+        - no_reboot_needed
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Add nodev Option to /home: Make sure nodev option is part of the to /home
-      options'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Add nodev Option to /home: Make sure nodev option is part of the to /home options'' raised an error
-        (module or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system
-        state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_mount_option_home_nodev | default(true) | bool)
-- block:
-  - name: 'Add nodev Option to /home: Ensure /home is mounted with nodev option'
-    ansible.posix.mount:
-      path: /home
-      src: '{{ mount_info.source | default('''') }}'
-      opts: '{{ mount_info.options | default('''') }}'
-      state: mounted
-      fstype: '{{ mount_info.fstype | default('''') }}'
-    register: mount_result
-    failed_when:
-    - mount_result is failed
-    - '''target is busy'' not in (mount_result.msg | default(''''))'
-    - '''already mounted'' not in (mount_result.msg | default(''''))'
-    when:
-    - ( not ( "kernel-core" in ansible_facts.packages and "bootc" in ansible_facts.packages and not "openshift-kubelet" in
-      ansible_facts.packages and "ostree" in ansible_proc_cmdline ) and not ( ansible_virtualization_type in ["docker", "lxc",
-      "openvz", "podman", "container"] ) )
-    - '"/home" in ansible_mounts | map(attribute="mount") | list'
-    - mount_info is defined
-    - (device_name.stdout is defined and (device_name.stdout | length > 0)) or ("--fstab" | length == 0)
-    tags:
-    - CCE-83871-4
-    - DISA-STIG-RHEL-09-231045
-    - configure_strategy
-    - high_disruption
-    - low_complexity
-    - mount_option_home_nodev
-    - no_reboot_needed
-    - unknown_severity
+    - name: 'StigForge: continue after error in ''Add nodev Option to /home: If /home not mounted, craft mount_info
+        manually'' (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_mount_option_home_nodev | default(true)
+    | bool)
+- name: 'Isolate rule failures | Add nodev Option to /home: Make sure nodev option is part of the to /home options'
+  block:
+    - name: 'Add nodev Option to /home: Make sure nodev option is part of the to /home options'
+      set_fact:
+        mount_info: '{{ mount_info | combine( {''options'':''''~(mount_info.options | default(''''))~('','' if
+          (mount_info.options | default('''')) else '''')~''nodev'' }) }}'
+      when:
+        - ( not ( "kernel-core" in ansible_facts.packages and "bootc" in ansible_facts.packages and not "openshift-kubelet"
+          in ansible_facts.packages and "ostree" in ansible_proc_cmdline ) and not ( ansible_virtualization_type
+          in ["docker", "lxc", "openvz", "podman", "container"] ) )
+        - '"/home" in ansible_mounts | map(attribute="mount") | list'
+        - mount_info is defined and "nodev" not in (mount_info.options | default(''))
+      tags:
+        - CCE-83871-4
+        - DISA-STIG-RHEL-09-231045
+        - NIST-800-171-03.01.02
+        - NIST-800-172-03.01.01E
+        - NIST-800-172-03.01.09E
+        - NIST-800-172-03.01.11E
+        - configure_strategy
+        - high_disruption
+        - low_complexity
+        - mount_option_home_nodev
+        - no_reboot_needed
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Add nodev Option to /home: Ensure /home is mounted with nodev option'' (OpenSCAP
-      is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Add nodev Option to /home: Ensure /home is mounted with nodev option'' raised an error (module or
-        templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_mount_option_home_nodev | default(true) | bool)
-- block:
-  - name: Ensure GPG check enabled for local packages (dnf)
-    community.general.ini_file:
-      dest: /etc/dnf/dnf.conf
-      section: main
-      option: localpkg_gpgcheck
-      value: '1'
-      no_extra_spaces: true
-      create: true
-    tags:
-    - ensure_gpgcheck_local_packages
+    - name: 'StigForge: continue after error in ''Add nodev Option to /home: Make sure nodev option is part of
+        the to /home options'' (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_mount_option_home_nodev | default(true)
+    | bool)
+- name: 'Isolate rule failures | Add nodev Option to /home: Ensure /home is mounted with nodev option'
+  block:
+    - name: 'Add nodev Option to /home: Ensure /home is mounted with nodev option'
+      ansible.posix.mount:
+        path: /home
+        src: '{{ mount_info.source | default('''') }}'
+        opts: '{{ mount_info.options | default('''') }}'
+        state: mounted
+        fstype: '{{ mount_info.fstype | default('''') }}'
+      register: mount_result
+      failed_when:
+        - mount_result is failed
+        - '''target is busy'' not in (mount_result.msg | default(''''))'
+        - '''already mounted'' not in (mount_result.msg | default(''''))'
+      when:
+        - ( not ( "kernel-core" in ansible_facts.packages and "bootc" in ansible_facts.packages and not "openshift-kubelet"
+          in ansible_facts.packages and "ostree" in ansible_proc_cmdline ) and not ( ansible_virtualization_type
+          in ["docker", "lxc", "openvz", "podman", "container"] ) )
+        - '"/home" in ansible_mounts | map(attribute="mount") | list'
+        - mount_info is defined
+        - (device_name.stdout is defined and (device_name.stdout | length > 0)) or ("--fstab" | length == 0)
+      tags:
+        - CCE-83871-4
+        - DISA-STIG-RHEL-09-231045
+        - NIST-800-171-03.01.02
+        - NIST-800-172-03.01.01E
+        - NIST-800-172-03.01.09E
+        - NIST-800-172-03.01.11E
+        - configure_strategy
+        - high_disruption
+        - low_complexity
+        - mount_option_home_nodev
+        - no_reboot_needed
+        - unknown_severity
   rescue:
-  - name: 'StigForge: continue after error in ''Ensure GPG check enabled for local packages (dnf)'' (OpenSCAP is the score
-      gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Ensure GPG check enabled for local packages (dnf)'' raised an error (module or templating) and was
-        skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_ensure_gpgcheck_local_packages | default(true) | bool)
-- block:
-  - name: Keep DNS in host resolution order (STIG name resolution - RHEL-09-252035)
-    ansible.builtin.lineinfile:
-      path: /etc/nsswitch.conf
-      regexp: '^hosts:'
-      line: 'hosts:      files dns myhostname'
-    tags:
-    - network_configure_name_resolution
+    - name: 'StigForge: continue after error in ''Add nodev Option to /home: Ensure /home is mounted with nodev
+        option'' (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_mount_option_home_nodev | default(true)
+    | bool)
+- name: Isolate rule failures | Ensure GPG check enabled for local packages (dnf)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_ensure_gpgcheck_local_packages | default(true)
+    | bool)
+  block:
+    - name: Ensure GPG check enabled for local packages (dnf)
+      community.general.ini_file:
+        dest: /etc/dnf/dnf.conf
+        section: main
+        option: localpkg_gpgcheck
+        value: '1'
+        no_extra_spaces: true
+        create: true
+      tags:
+        - ensure_gpgcheck_local_packages
   rescue:
-  - name: 'StigForge: continue after error in ''Keep DNS in host resolution order (STIG name resolution - RHEL-09-252035)''
-      (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Keep DNS in host resolution order (STIG name resolution - RHEL-09-252035)'' raised an error (module
-        or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state
-        independently.'
+    - name: 'StigForge: continue after error in ''Ensure GPG check enabled for local packages (dnf)'' (recorded;
+        OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Keep DNS in host resolution order (STIG name resolution - RHEL-09-252035)
   when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_network_configure_name_resolution | default(true)
     | bool)
-- block:
-  - name: Find ungrouped files on local mounts (verify scope)
-    ansible.builtin.shell: "set -euo pipefail\nmounts=\"$(findmnt -n -l -k -it \"$(awk '/nodev/ { print $2 }' /proc/filesystems\
-      \ | paste -sd,)\" -o TARGET 2>/dev/null || true)\"\nfor mp in $mounts; do\n  find \"$mp\" -xdev -nogroup 2>/dev/null\
-      \ || true\ndone\n"
-    register: stigforge_nogroup_files
-    changed_when: false
-    tags:
-    - file_permissions_ungroupowned
+  block:
+    - name: Keep DNS in host resolution order (STIG name resolution - RHEL-09-252035)
+      tags:
+        - network_configure_name_resolution
+      block:
+        - name: Keep DNS in host resolution order - read nsswitch.conf
+          ansible.builtin.slurp:
+            src: /etc/nsswitch.conf
+          register: stigforge_nsswitch
+        - name: Keep DNS in host resolution order - add a hosts line when there is none
+          ansible.builtin.lineinfile:
+            path: /etc/nsswitch.conf
+            line: 'hosts:      files dns myhostname'
+          when: not ((stigforge_nsswitch.content | b64decode) is search('(?m)^[ \t]*hosts[ \t]*:'))
+        - name: Keep DNS in host resolution order - find authselect's user-nsswitch.conf
+          ansible.builtin.stat:
+            path: /etc/authselect/user-nsswitch.conf
+          register: stigforge_user_nsswitch
+        - name: Keep DNS in host resolution order - add dns to the end of the hosts line, keeping its other sources
+          ansible.builtin.replace:
+            path: '{{ item }}'
+            regexp: ^([ \t]*hosts[ \t]*:(?![^#\n]*\bdns\b)[^#\n]*?)([ \t]*)(#.*)?$
+            replace: \1 dns\2\3
+          loop: '{{ [''/etc/nsswitch.conf''] + ([''/etc/authselect/user-nsswitch.conf''] if stigforge_user_nsswitch.stat.exists
+            else []) }}'
   rescue:
-  - name: 'StigForge: continue after error in ''Find ungrouped files on local mounts (verify scope)'' (OpenSCAP is the score
-      gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Find ungrouped files on local mounts (verify scope)'' raised an error (module or templating) and
-        was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_file_permissions_ungroupowned | default(true) | bool)
-- block:
-  - name: Assign root group to ungrouped files
-    ansible.builtin.file:
-      path: '{{ item }}'
-      group: root
-    loop: '{{ stigforge_nogroup_files.stdout_lines | select(''match'', ''.+'') | list }}'
-    when: stigforge_nogroup_files.stdout_lines | length > 0
-    tags:
-    - file_permissions_ungroupowned
+    - name: 'StigForge: continue after error in ''Keep DNS in host resolution order (STIG name resolution - RHEL-09-252035)''
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Find ungrouped files on local mounts (verify scope)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_file_permissions_ungroupowned | default(true)
+    | bool)
+  block:
+    - name: Find ungrouped files on local mounts (verify scope)
+      ansible.builtin.shell: "set -euo pipefail\nmounts=\"$(findmnt -n -l -k -it \"$(awk '/nodev/ { print $2 }'\
+        \ /proc/filesystems | paste -sd,)\" -o TARGET 2>/dev/null || true)\"\nfor mp in $mounts; do\n  find \"\
+        $mp\" -xdev -nogroup 2>/dev/null || true\ndone\n"
+      register: stigforge_nogroup_files
+      changed_when: false
+      tags:
+        - file_permissions_ungroupowned
   rescue:
-  - name: 'StigForge: continue after error in ''Assign root group to ungrouped files'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Assign root group to ungrouped files'' raised an error (module or templating) and was skipped; continuing
-        so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_file_permissions_ungroupowned | default(true) | bool)
-- block:
-  - name: Ensure rootfiles package is installed (rootfiles_configured prerequisite)
-    ansible.builtin.package:
-      name: rootfiles
-      state: present
-    tags:
-    - rootfiles_configured
+    - name: 'StigForge: continue after error in ''Find ungrouped files on local mounts (verify scope)'' (recorded;
+        OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Assign root group to ungrouped files
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_file_permissions_ungroupowned | default(true)
+    | bool)
+  block:
+    - name: Assign root group to ungrouped files
+      ansible.builtin.file:
+        path: '{{ item }}'
+        group: root
+      loop: '{{ stigforge_nogroup_files.stdout_lines | select(''match'', ''.+'') | list }}'
+      when: stigforge_nogroup_files.stdout_lines | length > 0
+      tags:
+        - file_permissions_ungroupowned
   rescue:
-  - name: 'StigForge: continue after error in ''Ensure rootfiles package is installed (rootfiles_configured prerequisite)''
-      (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Ensure rootfiles package is installed (rootfiles_configured prerequisite)'' raised an error (module
-        or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state
-        independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_rootfiles_configured | default(true) | bool)
-- name: 'StigForge: refresh package facts after ''Ensure rootfiles package is installed (rootfiles_configured prerequisite)''
-    installed a package'
+    - name: 'StigForge: continue after error in ''Assign root group to ungrouped files'' (recorded; OpenSCAP is
+        the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Ensure rootfiles package is installed (rootfiles_configured prerequisite)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_rootfiles_configured | default(true) |
+    bool)
+  block:
+    - name: Ensure rootfiles package is installed (rootfiles_configured prerequisite)
+      ansible.builtin.package:
+        name: rootfiles
+        state: present
+      tags:
+        - rootfiles_configured
+  rescue:
+    - name: 'StigForge: continue after error in ''Ensure rootfiles package is installed (rootfiles_configured
+        prerequisite)'' (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: 'StigForge: refresh package facts after ''Isolate rule failures | Ensure rootfiles package is installed
+    (rootfiles_configured prerequisite)'' installed a package'
   ansible.builtin.package_facts:
     manager: auto
   tags:
-  - always
-  - stigforge
-  - facts
-- block:
-  - name: Set default umask in /etc/bashrc (accounts_umask_etc_bashrc)
-    ansible.builtin.lineinfile:
-      path: /etc/bashrc
-      regexp: ^\s*umask\s+
-      line: umask 077
-      state: present
-    tags:
-    - accounts_umask_etc_bashrc
+    - always
+    - stigforge
+    - facts
+- name: Isolate rule failures | Set default umask in /etc/bashrc (accounts_umask_etc_bashrc)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_accounts_umask_etc_bashrc | default(true)
+    | bool)
+  block:
+    - name: Set default umask in /etc/bashrc (accounts_umask_etc_bashrc)
+      ansible.builtin.lineinfile:
+        path: /etc/bashrc
+        regexp: ^\s*umask\s+
+        line: umask 077
+        state: present
+      tags:
+        - accounts_umask_etc_bashrc
   rescue:
-  - name: 'StigForge: continue after error in ''Set default umask in /etc/bashrc (accounts_umask_etc_bashrc)'' (OpenSCAP is
-      the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Set default umask in /etc/bashrc (accounts_umask_etc_bashrc)'' raised an error (module or templating)
-        and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_accounts_umask_etc_bashrc | default(true) | bool)
-- block:
-  - name: Ensure wheel group exists for su restriction (use_pam_wheel_for_su)
-    ansible.builtin.group:
-      name: wheel
-      state: present
-    tags:
-    - use_pam_wheel_for_su
-  rescue:
-  - name: 'StigForge: continue after error in ''Ensure wheel group exists for su restriction (use_pam_wheel_for_su)'' (OpenSCAP
-      is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Ensure wheel group exists for su restriction (use_pam_wheel_for_su)'' raised an error (module or
-        templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_use_pam_wheel_for_su | default(true) | bool)
-- block:
-  - name: Require wheel group membership for su (use_pam_wheel_for_su)
-    ansible.builtin.lineinfile:
-      path: /etc/pam.d/su
-      regexp: ^\s*auth\s+required\s+pam_wheel\.so
-      line: auth             required        pam_wheel.so use_uid
-      state: present
-    tags:
-    - use_pam_wheel_for_su
-  rescue:
-  - name: 'StigForge: continue after error in ''Require wheel group membership for su (use_pam_wheel_for_su)'' (OpenSCAP is
-      the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Require wheel group membership for su (use_pam_wheel_for_su)'' raised an error (module or templating)
-        and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_use_pam_wheel_for_su | default(true) | bool)
-- block:
-  - name: Product hardening | Ensure kernel module 'cramfs' is disabled
-    ansible.builtin.copy:
-      dest: /etc/modprobe.d/cramfs.conf
-      owner: root
-      group: root
-      mode: '0644'
-      content: 'install cramfs /bin/true
-
-        blacklist cramfs
-
-        '
-    tags:
-    - low_disruption
-    - no_reboot_needed
-  rescue:
-  - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''cramfs'' is disabled" (OpenSCAP
-      is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: "Product hardening | Ensure kernel module ''cramfs'' is disabled" raised an error (module or templating)
-        and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-- block:
-  - name: Product hardening | Ensure kernel module 'dccp' is disabled
-    ansible.builtin.copy:
-      dest: /etc/modprobe.d/dccp.conf
-      owner: root
-      group: root
-      mode: '0644'
-      content: 'install dccp /bin/true
-
-        blacklist dccp
-
-        '
-    tags:
-    - low_disruption
-    - no_reboot_needed
-  rescue:
-  - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''dccp'' is disabled" (OpenSCAP is
-      the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: "Product hardening | Ensure kernel module ''dccp'' is disabled" raised an error (module or templating)
-        and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-- block:
-  - name: Product hardening | Ensure kernel module 'freevxfs' is disabled
-    ansible.builtin.copy:
-      dest: /etc/modprobe.d/freevxfs.conf
-      owner: root
-      group: root
-      mode: '0644'
-      content: 'install freevxfs /bin/true
-
-        blacklist freevxfs
-
-        '
-    tags:
-    - low_disruption
-    - no_reboot_needed
-  rescue:
-  - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''freevxfs'' is disabled" (OpenSCAP
-      is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: "Product hardening | Ensure kernel module ''freevxfs'' is disabled" raised an error (module or templating)
-        and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-- block:
-  - name: Product hardening | Ensure kernel module 'hfs' is disabled
-    ansible.builtin.copy:
-      dest: /etc/modprobe.d/hfs.conf
-      owner: root
-      group: root
-      mode: '0644'
-      content: 'install hfs /bin/true
-
-        blacklist hfs
-
-        '
-    tags:
-    - low_disruption
-    - no_reboot_needed
-  rescue:
-  - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''hfs'' is disabled" (OpenSCAP is
-      the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: "Product hardening | Ensure kernel module ''hfs'' is disabled" raised an error (module or templating)
-        and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-- block:
-  - name: Product hardening | Ensure kernel module 'hfsplus' is disabled
-    ansible.builtin.copy:
-      dest: /etc/modprobe.d/hfsplus.conf
-      owner: root
-      group: root
-      mode: '0644'
-      content: 'install hfsplus /bin/true
-
-        blacklist hfsplus
-
-        '
-    tags:
-    - low_disruption
-    - no_reboot_needed
-  rescue:
-  - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''hfsplus'' is disabled" (OpenSCAP
-      is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: "Product hardening | Ensure kernel module ''hfsplus'' is disabled" raised an error (module or templating)
-        and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-- block:
-  - name: Product hardening | Ensure kernel module 'jffs2' is disabled
-    ansible.builtin.copy:
-      dest: /etc/modprobe.d/jffs2.conf
-      owner: root
-      group: root
-      mode: '0644'
-      content: 'install jffs2 /bin/true
-
-        blacklist jffs2
-
-        '
-    tags:
-    - low_disruption
-    - no_reboot_needed
-  rescue:
-  - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''jffs2'' is disabled" (OpenSCAP is
-      the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: "Product hardening | Ensure kernel module ''jffs2'' is disabled" raised an error (module or templating)
-        and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-- block:
-  - name: Product hardening | Ensure kernel module 'sctp' is disabled
-    ansible.builtin.copy:
-      dest: /etc/modprobe.d/sctp.conf
-      owner: root
-      group: root
-      mode: '0644'
-      content: 'install sctp /bin/true
-
-        blacklist sctp
-
-        '
-    tags:
-    - low_disruption
-    - no_reboot_needed
-  rescue:
-  - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''sctp'' is disabled" (OpenSCAP is
-      the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: "Product hardening | Ensure kernel module ''sctp'' is disabled" raised an error (module or templating)
-        and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-- block:
-  - name: Product hardening | Ensure kernel module 'tipc' is disabled
-    ansible.builtin.copy:
-      dest: /etc/modprobe.d/tipc.conf
-      owner: root
-      group: root
-      mode: '0644'
-      content: 'install tipc /bin/true
-
-        blacklist tipc
-
-        '
-    tags:
-    - low_disruption
-    - no_reboot_needed
-  rescue:
-  - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''tipc'' is disabled" (OpenSCAP is
-      the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: "Product hardening | Ensure kernel module ''tipc'' is disabled" raised an error (module or templating)
-        and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-- block:
-  - name: Product hardening | Ensure kernel module 'udf' is disabled
-    ansible.builtin.copy:
-      dest: /etc/modprobe.d/udf.conf
-      owner: root
-      group: root
-      mode: '0644'
-      content: 'install udf /bin/true
-
-        blacklist udf
-
-        '
-    tags:
-    - low_disruption
-    - no_reboot_needed
-  rescue:
-  - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''udf'' is disabled" (OpenSCAP is
-      the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: "Product hardening | Ensure kernel module ''udf'' is disabled" raised an error (module or templating)
-        and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-- block:
-  - name: Product hardening | Disable core dumps for SUID programs (fs.suid_dumpable)
-    ansible.posix.sysctl:
-      name: fs.suid_dumpable
-      value: '0'
-      sysctl_file: /etc/sysctl.d/91-stigready-product.conf
-      sysctl_set: true
-      reload: true
-      state: present
-    tags:
-    - low_disruption
-    - no_reboot_needed
-  rescue:
-  - name: 'StigForge: continue after error in ''Product hardening | Disable core dumps for SUID programs (fs.suid_dumpable)''
-      (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Product hardening | Disable core dumps for SUID programs (fs.suid_dumpable)'' raised an error (module
-        or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state
-        independently.'
-- block:
-  - name: Restart rsyslog after the remote-access monitoring rule changed
-    ansible.builtin.systemd:
-      name: rsyslog
-      state: restarted
-    when: stigforge_rsyslog_remote_access is changed
-    tags:
-    - rsyslog_remote_access_monitoring
-    - no_reboot_needed
-  rescue:
-  - name: 'StigForge: continue after error in ''Restart rsyslog after the remote-access monitoring rule changed'' (OpenSCAP
-      is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Restart rsyslog after the remote-access monitoring rule changed'' raised an error (module or templating)
-        and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_rsyslog_remote_access_monitoring | default(true) |
+    - name: 'StigForge: continue after error in ''Set default umask in /etc/bashrc (accounts_umask_etc_bashrc)''
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Ensure wheel group exists for su restriction (use_pam_wheel_for_su)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_use_pam_wheel_for_su | default(true) |
     bool)
-- block:
-  - name: Append the STIG-ordered SSH MACs after the SSG mac line (harden_sshd_macs_opensshserver_conf_crypto_policy)
-    ansible.builtin.lineinfile:
-      path: /etc/crypto-policies/policies/modules/STIG.pmod
-      regexp: ^mac@SSH\s+=
-      line: mac@SSH = HMAC-SHA2-256 HMAC-SHA2-512
-      insertafter: EOF
-      create: true
-      owner: root
-      group: root
-      mode: '0644'
-    register: stigforge_stig_macs
-    tags:
-    - harden_sshd_macs_openssh_conf_crypto_policy
-    - harden_sshd_macs_opensshserver_conf_crypto_policy
-    - DISA-STIG-RHEL-09-255070
-    - DISA-STIG-RHEL-09-255075
+  block:
+    - name: Ensure wheel group exists for su restriction (use_pam_wheel_for_su)
+      ansible.builtin.group:
+        name: wheel
+        state: present
+      tags:
+        - use_pam_wheel_for_su
   rescue:
-  - name: 'StigForge: continue after error in ''Append the STIG-ordered SSH MACs after the SSG mac line (harden_sshd_macs_opensshserver_conf_crypto_policy)''
-      (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Append the STIG-ordered SSH MACs after the SSG mac line (harden_sshd_macs_opensshserver_conf_crypto_policy)''
-        raised an error (module or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates the
-        resulting system state independently.'
+    - name: 'StigForge: continue after error in ''Ensure wheel group exists for su restriction (use_pam_wheel_for_su)''
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Require wheel group membership for su (use_pam_wheel_for_su)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_use_pam_wheel_for_su | default(true) |
+    bool)
+  block:
+    - name: Require wheel group membership for su (use_pam_wheel_for_su)
+      ansible.builtin.lineinfile:
+        path: /etc/pam.d/su
+        regexp: ^\s*auth\s+required\s+pam_wheel\.so
+        line: auth             required        pam_wheel.so use_uid
+        state: present
+      tags:
+        - use_pam_wheel_for_su
+  rescue:
+    - name: 'StigForge: continue after error in ''Require wheel group membership for su (use_pam_wheel_for_su)''
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Product hardening | Ensure kernel module 'cramfs' is disabled
+  block:
+    - name: Product hardening | Ensure kernel module 'cramfs' is disabled
+      ansible.builtin.copy:
+        dest: /etc/modprobe.d/cramfs.conf
+        owner: root
+        group: root
+        mode: '0644'
+        content: 'install cramfs /bin/true
+
+          blacklist cramfs
+
+          '
+      tags:
+        - low_disruption
+        - no_reboot_needed
+  rescue:
+    - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''cramfs'' is disabled"
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Product hardening | Ensure kernel module 'dccp' is disabled
+  block:
+    - name: Product hardening | Ensure kernel module 'dccp' is disabled
+      ansible.builtin.copy:
+        dest: /etc/modprobe.d/dccp.conf
+        owner: root
+        group: root
+        mode: '0644'
+        content: 'install dccp /bin/true
+
+          blacklist dccp
+
+          '
+      tags:
+        - low_disruption
+        - no_reboot_needed
+  rescue:
+    - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''dccp'' is disabled"
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Product hardening | Ensure kernel module 'freevxfs' is disabled
+  block:
+    - name: Product hardening | Ensure kernel module 'freevxfs' is disabled
+      ansible.builtin.copy:
+        dest: /etc/modprobe.d/freevxfs.conf
+        owner: root
+        group: root
+        mode: '0644'
+        content: 'install freevxfs /bin/true
+
+          blacklist freevxfs
+
+          '
+      tags:
+        - low_disruption
+        - no_reboot_needed
+  rescue:
+    - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''freevxfs'' is disabled"
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Product hardening | Ensure kernel module 'hfs' is disabled
+  block:
+    - name: Product hardening | Ensure kernel module 'hfs' is disabled
+      ansible.builtin.copy:
+        dest: /etc/modprobe.d/hfs.conf
+        owner: root
+        group: root
+        mode: '0644'
+        content: 'install hfs /bin/true
+
+          blacklist hfs
+
+          '
+      tags:
+        - low_disruption
+        - no_reboot_needed
+  rescue:
+    - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''hfs'' is disabled"
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Product hardening | Ensure kernel module 'hfsplus' is disabled
+  block:
+    - name: Product hardening | Ensure kernel module 'hfsplus' is disabled
+      ansible.builtin.copy:
+        dest: /etc/modprobe.d/hfsplus.conf
+        owner: root
+        group: root
+        mode: '0644'
+        content: 'install hfsplus /bin/true
+
+          blacklist hfsplus
+
+          '
+      tags:
+        - low_disruption
+        - no_reboot_needed
+  rescue:
+    - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''hfsplus'' is disabled"
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Product hardening | Ensure kernel module 'jffs2' is disabled
+  block:
+    - name: Product hardening | Ensure kernel module 'jffs2' is disabled
+      ansible.builtin.copy:
+        dest: /etc/modprobe.d/jffs2.conf
+        owner: root
+        group: root
+        mode: '0644'
+        content: 'install jffs2 /bin/true
+
+          blacklist jffs2
+
+          '
+      tags:
+        - low_disruption
+        - no_reboot_needed
+  rescue:
+    - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''jffs2'' is disabled"
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Product hardening | Ensure kernel module 'sctp' is disabled
+  block:
+    - name: Product hardening | Ensure kernel module 'sctp' is disabled
+      ansible.builtin.copy:
+        dest: /etc/modprobe.d/sctp.conf
+        owner: root
+        group: root
+        mode: '0644'
+        content: 'install sctp /bin/true
+
+          blacklist sctp
+
+          '
+      tags:
+        - low_disruption
+        - no_reboot_needed
+  rescue:
+    - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''sctp'' is disabled"
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Product hardening | Ensure kernel module 'tipc' is disabled
+  block:
+    - name: Product hardening | Ensure kernel module 'tipc' is disabled
+      ansible.builtin.copy:
+        dest: /etc/modprobe.d/tipc.conf
+        owner: root
+        group: root
+        mode: '0644'
+        content: 'install tipc /bin/true
+
+          blacklist tipc
+
+          '
+      tags:
+        - low_disruption
+        - no_reboot_needed
+  rescue:
+    - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''tipc'' is disabled"
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Product hardening | Ensure kernel module 'udf' is disabled
+  block:
+    - name: Product hardening | Ensure kernel module 'udf' is disabled
+      ansible.builtin.copy:
+        dest: /etc/modprobe.d/udf.conf
+        owner: root
+        group: root
+        mode: '0644'
+        content: 'install udf /bin/true
+
+          blacklist udf
+
+          '
+      tags:
+        - low_disruption
+        - no_reboot_needed
+  rescue:
+    - name: 'StigForge: continue after error in "Product hardening | Ensure kernel module ''udf'' is disabled"
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Product hardening | Disable core dumps for SUID programs (fs.suid_dumpable)
+  block:
+    - name: Product hardening | Disable core dumps for SUID programs (fs.suid_dumpable)
+      ansible.posix.sysctl:
+        name: fs.suid_dumpable
+        value: '0'
+        sysctl_file: /etc/sysctl.d/91-stigready-product.conf
+        sysctl_set: true
+        reload: true
+        state: present
+      tags:
+        - low_disruption
+        - no_reboot_needed
+  rescue:
+    - name: 'StigForge: continue after error in ''Product hardening | Disable core dumps for SUID programs (fs.suid_dumpable)''
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Restart rsyslog after the remote-access monitoring rule changed
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_rsyslog_remote_access_monitoring | default(true)
+    | bool)
+  block:
+    - name: Restart rsyslog after the remote-access monitoring rule changed
+      ansible.builtin.systemd:
+        name: rsyslog
+        state: restarted
+      when: stigforge_rsyslog_remote_access is changed
+      tags:
+        - rsyslog_remote_access_monitoring
+        - no_reboot_needed
+  rescue:
+    - name: 'StigForge: continue after error in ''Restart rsyslog after the remote-access monitoring rule changed''
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_harden_sshd_macs_opensshserver_conf_crypto_policy
+    | default(true) | bool)
+  block:
+    - name: Append the STIG-ordered SSH MACs after the SSG mac line (harden_sshd_macs_opensshserver_conf_crypto_policy)
+      ansible.builtin.lineinfile:
+        path: /etc/crypto-policies/policies/modules/STIG.pmod
+        regexp: ^mac@SSH\s+=
+        line: mac@SSH = HMAC-SHA2-256 HMAC-SHA2-512
+        insertafter: EOF
+        create: true
+        owner: root
+        group: root
+        mode: '0644'
+      register: stigforge_stig_macs
+      tags:
+        - harden_sshd_macs_openssh_conf_crypto_policy
+        - harden_sshd_macs_opensshserver_conf_crypto_policy
+        - DISA-STIG-RHEL-09-255070
+        - DISA-STIG-RHEL-09-255075
+  rescue:
+    - name: 'StigForge: continue after error in ''Append the STIG-ordered SSH MACs after the SSG mac line (harden_sshd_macs_opensshserver_conf_crypto_policy)''
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Read configured crypto policy (harden_sshd_macs_opensshserver_conf_crypto_policy)
   when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_harden_sshd_macs_opensshserver_conf_crypto_policy
     | default(true) | bool)
-- block:
-  - name: Rebuild the crypto-policy back-ends from STIG.pmod (harden_sshd_macs_opensshserver_conf_crypto_policy)
-    ansible.builtin.command: update-crypto-policies --set FIPS:STIG
-    when: stigforge_stig_macs is changed
-    changed_when: true
-    tags:
-    - harden_sshd_macs_openssh_conf_crypto_policy
-    - harden_sshd_macs_opensshserver_conf_crypto_policy
+  block:
+    - name: Read configured crypto policy (harden_sshd_macs_opensshserver_conf_crypto_policy)
+      ansible.builtin.slurp:
+        src: /etc/crypto-policies/config
+      register: stigforge_crypto_policy_configured
+      changed_when: false
+      tags:
+        - harden_sshd_macs_openssh_conf_crypto_policy
+        - harden_sshd_macs_opensshserver_conf_crypto_policy
   rescue:
-  - name: 'StigForge: continue after error in ''Rebuild the crypto-policy back-ends from STIG.pmod (harden_sshd_macs_opensshserver_conf_crypto_policy)''
-      (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Rebuild the crypto-policy back-ends from STIG.pmod (harden_sshd_macs_opensshserver_conf_crypto_policy)''
-        raised an error (module or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates the
-        resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_harden_sshd_macs_opensshserver_conf_crypto_policy
+    - name: 'StigForge: continue after error in ''Read configured crypto policy (harden_sshd_macs_opensshserver_conf_crypto_policy)''
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- when: (stigforge_rules_enabled | default(true) | bool) and (rhel9stig_harden_sshd_macs_opensshserver_conf_crypto_policy
     | default(true) | bool)
-- block:
-  - name: Product hardening | Ensure auditd is running after the role's audit changes
-    when: '''audit'' in ansible_facts.packages'
-    ansible.builtin.systemd:
-      name: auditd
-      state: started
-      enabled: true
-    tags:
-    - low_disruption
-    - no_reboot_needed
+  block:
+    - name: Rebuild the crypto-policy back-ends from STIG.pmod (harden_sshd_macs_opensshserver_conf_crypto_policy)
+      ansible.builtin.command: update-crypto-policies --set {{ stigforge_crypto_policy_configured.content | b64decode
+        | trim }}
+      when: stigforge_stig_macs is changed
+      changed_when: true
+      tags:
+        - harden_sshd_macs_openssh_conf_crypto_policy
+        - harden_sshd_macs_opensshserver_conf_crypto_policy
   rescue:
-  - name: 'StigForge: continue after error in "Product hardening | Ensure auditd is running after the role''s audit changes"
-      (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: "Product hardening | Ensure auditd is running after the role''s audit changes" raised an error (module
-        or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state
-        independently.'
-- block:
-  - name: Product hardening | auditd must be running (a stopped auditd with immutable rules wedges every audited syscall)
-    when: '''audit'' in ansible_facts.packages'
-    ansible.builtin.command: auditctl -s
-    register: stigforge_auditd_status
-    changed_when: false
-    until: stigforge_auditd_status.stdout is regex('(?m)^pid [1-9][0-9]*$')
-    retries: 12
-    delay: 10
-    tags:
-    - low_disruption
-    - no_reboot_needed
+    - name: 'StigForge: continue after error in ''Rebuild the crypto-policy back-ends from STIG.pmod (harden_sshd_macs_opensshserver_conf_crypto_policy)''
+        (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Product hardening | Ensure auditd is running after the role's audit changes
+  block:
+    - name: Product hardening | Ensure auditd is running after the role's audit changes
+      when: '''audit'' in ansible_facts.packages'
+      ansible.builtin.systemd:
+        name: auditd
+        state: started
+        enabled: true
+      tags:
+        - low_disruption
+        - no_reboot_needed
   rescue:
-  - name: 'StigForge: continue after error in ''Product hardening | auditd must be running (a stopped auditd with immutable
-      rules wedges every audited syscall)'' (OpenSCAP is the score gate)'
-    ansible.builtin.debug:
-      msg: 'StigForge: ''Product hardening | auditd must be running (a stopped auditd with immutable rules wedges every audited
-        syscall)'' raised an error (module or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates
-        the resulting system state independently.'
+    - name: 'StigForge: continue after error in "Product hardening | Ensure auditd is running after the role''s
+        audit changes" (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- block:
+    - name: Product hardening | auditd must be running (a stopped auditd with immutable rules wedges every audited
+        syscall)
+      when: '''audit'' in ansible_facts.packages'
+      ansible.builtin.command: auditctl -s
+      register: stigforge_auditd_status
+      changed_when: false
+      until: stigforge_auditd_status.stdout is regex('(?m)^pid [1-9][0-9]*$')
+      retries: 12
+      delay: 10
+      tags:
+        - low_disruption
+        - no_reboot_needed
+  rescue:
+    - name: 'StigForge: continue after error in ''Product hardening | auditd must be running (a stopped auditd
+        with immutable rules wedges every audited syscall)'' (recorded; OpenSCAP is the score gate)'
+      ansible.builtin.set_fact:
+        stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
+          task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
+          | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'

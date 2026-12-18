@@ -2,11 +2,24 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.3.58] - 2026-12-18
+
+### Security
+- **Boot risk in `/etc/fstab`, every earlier version.** The mount-option tasks rewrote the `/etc/fstab` entry of each mount they changed with the live device name (for example `/dev/nvme1n1p1`) in place of its `UUID=` or `LABEL=` spec, and replaced its options with the live ones, dropping `nofail`, `subvol=`, `_netdev` and `x-systemd.*`. After a device rename (a disk added or removed, another instance type, NVMe renumbering), or with an optional disk missing, the host can fail to boot or stop in emergency mode. This release keeps the entry's spec, type, options and fsck order and only adds the rule's option. If you applied an earlier version, before the next reboot: back up `/etc/fstab` (`cp -a /etc/fstab /etc/fstab.bak`); for each entry that names a `/dev/` device, find that mount's own spec with `findmnt -no UUID <mountpoint>` (or `lsblk -f`) and put back `UUID=` or `LABEL=`; put back any option that was dropped (compare with a backup or your launch image's `/etc/fstab`); then run `systemctl daemon-reload` and `findmnt --verify`.
+- **Host name resolution, versions 0.3.51 and earlier.** The name-resolution task replaced the whole `hosts:` line of `/etc/nsswitch.conf`, which removed any other source (`sss`, `resolve`, `mymachines`). Versions 0.3.0 and earlier wrote `files myhostname`, which also removed `dns`, so the host stopped resolving names through DNS; 0.3.1 to 0.3.51 wrote `files dns myhostname`. This release adds `dns` to the existing line and keeps every other source, in authselect's `user-nsswitch.conf` too. If you applied an earlier version, check the `hosts:` line: make sure it has `dns` and put back any other source you used (on an authselect system, in `/etc/authselect/user-nsswitch.conf`, then `authselect apply-changes`).
+
+### Changed
+- StigForge export refresh for `rhel9_stig` at `0.3.58`.
+
+
+### Provenance
+
+- Factory commit: `04ca94bc680b63827fcfb30b7b7e0023713af4d8`
+
 ## [0.3.51] - 2026-10-27
 
 ### Changed
 - StigForge export refresh for `rhel9_stig` at `0.3.51`.
-
 
 ### Provenance
 

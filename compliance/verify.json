@@ -1,15 +1,16 @@
 {
   "role_name": "rhel9_stig",
-  "release": "0.3.51",
+  "release": "0.3.58",
   "min_score": 90.0,
   "family": "rhel",
-  "ssg_version": "0.1.82",
-  "factory_commit": "8e25cfbe2f728d01f4a83e9ecd222c5f20fae225",
+  "ssg_version": "0.1.83",
+  "factory_commit": "04ca94bc680b63827fcfb30b7b7e0023713af4d8",
   "profiles": {
     "stig": {
       "xccdf_profile_id": "xccdf_org.ssgproject.content_profile_stig",
-      "ssg_datastream": "ssg-rl9-ds.xml",
-      "evidence_dir": "compliance/releases/0.3.51/stig"
+      "xccdf_benchmark_id": "xccdf_org.ssgproject.content_benchmark_RHEL-9",
+      "ssg_datastream": "ssg-rhel9-ds.xml",
+      "evidence_dir": "compliance/releases/0.3.58/stig"
     }
   },
   "exempt_rules_file": "compliance/exempt-rules.txt"

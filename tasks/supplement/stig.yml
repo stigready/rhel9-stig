@@ -13,39 +13,29 @@
   tags:
     - ensure_gpgcheck_local_packages
 
-# RHEL-09-252035 / network_configure_name_resolution - "Configure Multiple DNS Servers
-# in /etc/resolv.conf". The STIG offers two branches: if nsswitch has no `dns`, resolv.conf
-# must be EMPTY; if it has `dns`, resolv.conf must carry >=2 nameservers.
-#
-# This role used to take the empty branch - it stripped `dns` from nsswitch and truncated
-# /etc/resolv.conf. The OVAL check passed and name resolution was gone. On 2026-09-20 that
-# failed five consecutive release legs across rhel-8, rhel-9 and alma-9; the alma-9 leg named
-# it outright (`Curl error (6): Could not resolve host: mirrors.almalinux.org`), which also
-# shows the long-standing `rhsm-repomd-unreachable` RCA was reading a DNS failure as a
-# subscription one - Alma uses no RHSM. It was not only a build defect: a customer's STIG AMI
-# would have booted with no resolver.
-#
-# The rule's own rationale forbids that reading: "A failure in name resolution could lead to
-# the failure of security functions requiring name resolution, which may include time
-# synchronization, centralized authentication, and remote system logging." Emptying
-# resolv.conf causes exactly what the rule exists to prevent.
-#
-# So: keep `dns` in nsswitch and never truncate resolv.conf here. The >=2-nameserver half is
-# deliberately NOT done at this point - writing resolv.conf mid-hardening is what broke the
-# build, and with NetworkManager `dns=default` (var_networkmanager_dns_mode) NM owns the file
-# and would overwrite any static write after the FIPS reboot anyway.
-#
-# Owner 2026-10-14: the AMI owner manages DNS. The rule is a tracked exception, not a gap:
-# policy/products/rhel9_stig.yml (`exempt:` and `exceptions:`) and the role README say what the
-# role does and what the AMI owner does. This task only guarantees `dns` stays in nsswitch; the
-# resolver stays as the build network provided it.
 - name: Keep DNS in host resolution order (STIG name resolution - RHEL-09-252035)
-  ansible.builtin.lineinfile:
-    path: /etc/nsswitch.conf
-    regexp: '^hosts:'
-    line: "hosts:      files dns myhostname"
   tags:
     - network_configure_name_resolution
+  block:
+    - name: Keep DNS in host resolution order - read nsswitch.conf
+      ansible.builtin.slurp:
+        src: /etc/nsswitch.conf
+      register: stigforge_nsswitch
+    - name: Keep DNS in host resolution order - add a hosts line when there is none
+      ansible.builtin.lineinfile:
+        path: /etc/nsswitch.conf
+        line: "hosts:      files dns myhostname"
+      when: not ((stigforge_nsswitch.content | b64decode) is search('(?m)^[ \t]*hosts[ \t]*:'))
+    - name: Keep DNS in host resolution order - find authselect's user-nsswitch.conf
+      ansible.builtin.stat:
+        path: /etc/authselect/user-nsswitch.conf
+      register: stigforge_user_nsswitch
+    - name: Keep DNS in host resolution order - add dns to the end of the hosts line, keeping its other sources
+      ansible.builtin.replace:
+        path: "{{ item }}"
+        regexp: '^([ \t]*hosts[ \t]*:(?![^#\n]*\bdns\b)[^#\n]*?)([ \t]*)(#.*)?$'
+        replace: '\1 dns\2\3'
+      loop: "{{ ['/etc/nsswitch.conf'] + (['/etc/authselect/user-nsswitch.conf'] if stigforge_user_nsswitch.stat.exists else []) }}"
 
 - name: Find ungrouped files on local mounts (verify scope)
   ansible.builtin.shell: |
@@ -117,6 +107,44 @@
   when: "'FIPS mode is enabled' not in (stigforge_fips_check.stdout | default(''))"
   changed_when: stigforge_fips_enable.rc == 0
   failed_when: stigforge_fips_enable.rc != 0
+  tags:
+    - DISA-STIG-RHEL-09-671010
+    - CCE-88742-2
+    - high_severity
+    - reboot_required
+
+- name: FIPS | Read the UUID of a separate /boot
+  ansible.builtin.command: findmnt -rno UUID /boot
+  register: stigforge_fips_boot_uuid
+  changed_when: false
+  failed_when: false
+  tags:
+    - DISA-STIG-RHEL-09-671010
+    - CCE-88742-2
+    - high_severity
+
+- name: FIPS | Read the kernel arguments of every boot entry
+  ansible.builtin.command: grubby --info=ALL
+  register: stigforge_fips_grub_info
+  changed_when: false
+  failed_when: false
+  when: stigforge_fips_boot_uuid.rc == 0 and (stigforge_fips_boot_uuid.stdout | trim | length > 0)
+  tags:
+    - DISA-STIG-RHEL-09-671010
+    - CCE-88742-2
+    - high_severity
+
+- name: FIPS | Add boot=UUID= for a separate /boot to every kernel entry
+  ansible.builtin.command: "grubby --update-kernel=ALL --args=boot=UUID={{ stigforge_fips_boot_uuid.stdout | trim }}"
+  register: stigforge_fips_boot_repair
+  # Idempotency guard, not an opt-out: skipped when there is no separate /boot or every entry already has the argument.
+  when:
+    - stigforge_fips_boot_uuid.rc == 0
+    - stigforge_fips_boot_uuid.stdout | trim | length > 0
+    - stigforge_fips_grub_info.rc == 0
+    - ('boot=UUID=' ~ (stigforge_fips_boot_uuid.stdout | trim)) not in (stigforge_fips_grub_info.stdout | default(''))
+  changed_when: stigforge_fips_boot_repair.rc == 0
+  failed_when: stigforge_fips_boot_repair.rc != 0
   tags:
     - DISA-STIG-RHEL-09-671010
     - CCE-88742-2
@@ -338,6 +366,54 @@
   - medium_severity
   - no_reboot_needed
 
+
+# chronyd_server_directive also requires NO `pool` line. In the scanned SSG 0.1.83 datastream (sha256 f98a70a77f0f) the
+# no-pool OVAL object matches `^[\s]*pool.*$`, so the image's column-0 `pool 2.rocky.pool.ntp.org iburst maxpoll 16`
+# fails it even though the server line above is present (leg 475de3). The note above assumed the older `^[\s]+pool.*$`,
+# which only matched indented pool lines. Remove every pool line from chrony.conf and /etc/chrony.d/*.conf (both are in
+# the OVAL filepath), as ubuntu24_stig already does; the Amazon Time Sync server line stays the time source.
+- name: Remove the pool time sources for chrony (chronyd_server_directive)
+  ansible.builtin.lineinfile:
+    path: /etc/chrony.conf
+    regexp: '^\s*pool\s'
+    state: absent
+  tags:
+  - chronyd_server_directive
+  - configure_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+
+- name: Find chrony drop-in files (chronyd_server_directive)
+  ansible.builtin.find:
+    paths: /etc/chrony.d
+    patterns: '*.conf'
+  register: stigforge_chrony_dropins
+  failed_when: false
+  changed_when: false
+  tags:
+  - chronyd_server_directive
+  - configure_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+
+- name: Remove pool time sources from chrony drop-in files (chronyd_server_directive)
+  ansible.builtin.replace:
+    path: "{{ item.path }}"
+    regexp: '(?m)^[ \t]*pool\s.*\n?'
+  loop: "{{ stigforge_chrony_dropins.files | default([]) }}"
+  loop_control:
+    label: "{{ item.path }}"
+  tags:
+  - chronyd_server_directive
+  - configure_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
 # accounts_passwords_pam_faillock_deny / _interval / _unlock_time (RHEL-09-411075, -411080, -411085).
 # The role defines var_accounts_passwords_pam_faillock_deny/_fail_interval/_unlock_time, but the
 # generated rhel9_stig body carries no task for these three rules, so /etc/security/faillock.conf
@@ -431,9 +507,23 @@
   - DISA-STIG-RHEL-09-255070
   - DISA-STIG-RHEL-09-255075
 
+# SSG 0.1.83 (stigforge f0ec509) selects plain FIPS for the rhel9 stig profile (refine-value selector fips), and stigready is
+# reversing its FIPS:STIG override (#4777). The rebuild therefore re-applies the policy the system is configured with instead of
+# forcing FIPS:STIG. EL9 plain FIPS already yields the MAC order the rules require: the Rocky 9 crypto-policies
+# 20260714 generator run with `--set FIPS` writes MACs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512
+# for both openssh back-ends, and the rocky-10:stig candidate leg fbcf8a passed both MAC rules on plain FIPS.
+- name: Read configured crypto policy (harden_sshd_macs_opensshserver_conf_crypto_policy)
+  ansible.builtin.slurp:
+    src: /etc/crypto-policies/config
+  register: stigforge_crypto_policy_configured
+  changed_when: false
+  tags:
+    - harden_sshd_macs_openssh_conf_crypto_policy
+    - harden_sshd_macs_opensshserver_conf_crypto_policy
+
 - name: Rebuild the crypto-policy back-ends from STIG.pmod (harden_sshd_macs_opensshserver_conf_crypto_policy)
-  # Same policy SSG's own "Implement STIG Sub Crypto Policy" task sets (Cat2), so this changes only the module's effect.
-  ansible.builtin.command: update-crypto-policies --set FIPS:STIG
+  # Re-applies the configured policy (FIPS under SSG 0.1.83), so this changes only the module's effect and never selects a policy.
+  ansible.builtin.command: "update-crypto-policies --set {{ stigforge_crypto_policy_configured.content | b64decode | trim }}"
   when: stigforge_stig_macs is changed
   changed_when: true
   tags:

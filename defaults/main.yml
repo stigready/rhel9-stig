@@ -3,6 +3,7 @@
 stigforge_role: rhel9_stig
 stigforge_profile: stig
 stigforge_rules_enabled: true
+stigforge_strict: false
 stigforge_min_score: 90
 stigforge_ssg_datastream: ssg-rhel9-ds.xml
 stigforge_ssg_profile: xccdf_org.ssgproject.content_profile_stig
@@ -10,12 +11,27 @@ rhel9stig_cat1: true
 rhel9stig_cat2: true
 rhel9stig_cat3: true
 rhel9stig_cat_uncategorized: true
-var_aide_scan_notification_email: root@localhost
-var_system_crypto_policy: FIPS:STIG
+rhel9stig__ssg_default_var_aide_scan_notification_email: root@localhost
+rhel9stig_var_aide_scan_notification_email: >-
+  {{ var_aide_scan_notification_email
+  | default(rhel9stig__ssg_default_var_aide_scan_notification_email) }}
+rhel9stig__ssg_default_var_system_crypto_policy: FIPS
+rhel9stig_var_system_crypto_policy: >-
+  {{ var_system_crypto_policy
+  | default(rhel9stig__ssg_default_var_system_crypto_policy) }}
 inactivity_timeout_value: '600'
-var_screensaver_lock_delay: '0'
-var_sudo_timestamp_timeout: '0'
-var_authselect_profile: sssd
+rhel9stig__ssg_default_var_screensaver_lock_delay: '0'
+rhel9stig_var_screensaver_lock_delay: >-
+  {{ var_screensaver_lock_delay
+  | default(rhel9stig__ssg_default_var_screensaver_lock_delay) }}
+rhel9stig__ssg_default_var_sudo_timestamp_timeout: '0'
+rhel9stig_var_sudo_timestamp_timeout: >-
+  {{ var_sudo_timestamp_timeout
+  | default(rhel9stig__ssg_default_var_sudo_timestamp_timeout) }}
+rhel9stig__ssg_default_var_authselect_profile: sssd
+rhel9stig_var_authselect_profile: >-
+  {{ var_authselect_profile
+  | default(rhel9stig__ssg_default_var_authselect_profile) }}
 login_banner_contents: You are accessing a U.S. Government (USG) Information System (IS) that is\nprovided for USG-authorized
   use only. By using this IS (which includes any\ndevice attached to this IS), you consent to the following conditions:\n\n-The
   USG routinely intercepts and monitors communications on this IS for\npurposes including, but not limited to, penetration
@@ -38,34 +54,118 @@ dconf_login_banner_contents: You are accessing a U.S. Government (USG) Informati
   consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product,
   related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications
   and work product are private and confidential. See User Agreement for details.
-var_accounts_passwords_pam_faillock_deny: '3'
-var_accounts_passwords_pam_faillock_dir: /var/log/faillock
-var_accounts_passwords_pam_faillock_fail_interval: '900'
-var_accounts_passwords_pam_faillock_unlock_time: '0'
-var_password_pam_dcredit: '-1'
-var_password_pam_dictcheck: '1'
-var_password_pam_difok: '8'
-var_password_pam_lcredit: '-1'
-var_password_pam_maxclassrepeat: '4'
-var_password_pam_maxrepeat: '3'
-var_password_pam_minclass: '4'
-var_password_pam_minlen: '15'
-var_password_pam_ocredit: '-1'
-var_password_pam_retry: '3'
-var_password_pam_ucredit: '-1'
-var_password_hashing_algorithm_pam: sha512
-var_password_hashing_algorithm: SHA512
-var_logind_session_timeout: '600'
-var_smartcard_drivers: cac
-var_account_disable_post_pw_expiration: '35'
-var_accounts_maximum_age_login_defs: '60'
-var_accounts_minimum_age_login_defs: '1'
-var_password_pam_unix_rounds: '100000'
-var_accounts_fail_delay: '4'
-var_accounts_max_concurrent_login_sessions: '10'
-var_accounts_tmout: '600'
-var_user_initialization_files_regex: ^\.[\w\- ]+$
-var_accounts_user_umask: '077'
+rhel9stig__ssg_default_var_accounts_passwords_pam_faillock_deny: '3'
+rhel9stig_var_accounts_passwords_pam_faillock_deny: >-
+  {{ var_accounts_passwords_pam_faillock_deny
+  | default(rhel9stig__ssg_default_var_accounts_passwords_pam_faillock_deny) }}
+rhel9stig__ssg_default_var_accounts_passwords_pam_faillock_dir: /var/log/faillock
+rhel9stig_var_accounts_passwords_pam_faillock_dir: >-
+  {{ var_accounts_passwords_pam_faillock_dir
+  | default(rhel9stig__ssg_default_var_accounts_passwords_pam_faillock_dir) }}
+rhel9stig__ssg_default_var_accounts_passwords_pam_faillock_fail_interval: '900'
+rhel9stig_var_accounts_passwords_pam_faillock_fail_interval: >-
+  {{ var_accounts_passwords_pam_faillock_fail_interval
+  | default(rhel9stig__ssg_default_var_accounts_passwords_pam_faillock_fail_interval) }}
+rhel9stig__ssg_default_var_accounts_passwords_pam_faillock_unlock_time: '0'
+rhel9stig_var_accounts_passwords_pam_faillock_unlock_time: >-
+  {{ var_accounts_passwords_pam_faillock_unlock_time
+  | default(rhel9stig__ssg_default_var_accounts_passwords_pam_faillock_unlock_time) }}
+rhel9stig__ssg_default_var_password_pam_dcredit: '-1'
+rhel9stig_var_password_pam_dcredit: >-
+  {{ var_password_pam_dcredit
+  | default(rhel9stig__ssg_default_var_password_pam_dcredit) }}
+rhel9stig__ssg_default_var_password_pam_dictcheck: '1'
+rhel9stig_var_password_pam_dictcheck: >-
+  {{ var_password_pam_dictcheck
+  | default(rhel9stig__ssg_default_var_password_pam_dictcheck) }}
+rhel9stig__ssg_default_var_password_pam_difok: '8'
+rhel9stig_var_password_pam_difok: >-
+  {{ var_password_pam_difok
+  | default(rhel9stig__ssg_default_var_password_pam_difok) }}
+rhel9stig__ssg_default_var_password_pam_lcredit: '-1'
+rhel9stig_var_password_pam_lcredit: >-
+  {{ var_password_pam_lcredit
+  | default(rhel9stig__ssg_default_var_password_pam_lcredit) }}
+rhel9stig__ssg_default_var_password_pam_maxclassrepeat: '4'
+rhel9stig_var_password_pam_maxclassrepeat: >-
+  {{ var_password_pam_maxclassrepeat
+  | default(rhel9stig__ssg_default_var_password_pam_maxclassrepeat) }}
+rhel9stig__ssg_default_var_password_pam_maxrepeat: '3'
+rhel9stig_var_password_pam_maxrepeat: >-
+  {{ var_password_pam_maxrepeat
+  | default(rhel9stig__ssg_default_var_password_pam_maxrepeat) }}
+rhel9stig__ssg_default_var_password_pam_minclass: '4'
+rhel9stig_var_password_pam_minclass: >-
+  {{ var_password_pam_minclass
+  | default(rhel9stig__ssg_default_var_password_pam_minclass) }}
+rhel9stig__ssg_default_var_password_pam_minlen: '15'
+rhel9stig_var_password_pam_minlen: >-
+  {{ var_password_pam_minlen
+  | default(rhel9stig__ssg_default_var_password_pam_minlen) }}
+rhel9stig__ssg_default_var_password_pam_ocredit: '-1'
+rhel9stig_var_password_pam_ocredit: >-
+  {{ var_password_pam_ocredit
+  | default(rhel9stig__ssg_default_var_password_pam_ocredit) }}
+rhel9stig__ssg_default_var_password_pam_retry: '3'
+rhel9stig_var_password_pam_retry: >-
+  {{ var_password_pam_retry
+  | default(rhel9stig__ssg_default_var_password_pam_retry) }}
+rhel9stig__ssg_default_var_password_pam_ucredit: '-1'
+rhel9stig_var_password_pam_ucredit: >-
+  {{ var_password_pam_ucredit
+  | default(rhel9stig__ssg_default_var_password_pam_ucredit) }}
+rhel9stig__ssg_default_var_password_hashing_algorithm_pam: sha512
+rhel9stig_var_password_hashing_algorithm_pam: >-
+  {{ var_password_hashing_algorithm_pam
+  | default(rhel9stig__ssg_default_var_password_hashing_algorithm_pam) }}
+rhel9stig__ssg_default_var_password_hashing_algorithm: SHA512
+rhel9stig_var_password_hashing_algorithm: >-
+  {{ var_password_hashing_algorithm
+  | default(rhel9stig__ssg_default_var_password_hashing_algorithm) }}
+rhel9stig__ssg_default_var_logind_session_timeout: '600'
+rhel9stig_var_logind_session_timeout: >-
+  {{ var_logind_session_timeout
+  | default(rhel9stig__ssg_default_var_logind_session_timeout) }}
+rhel9stig__ssg_default_var_smartcard_drivers: cac
+rhel9stig_var_smartcard_drivers: >-
+  {{ var_smartcard_drivers
+  | default(rhel9stig__ssg_default_var_smartcard_drivers) }}
+rhel9stig__ssg_default_var_account_disable_post_pw_expiration: '35'
+rhel9stig_var_account_disable_post_pw_expiration: >-
+  {{ var_account_disable_post_pw_expiration
+  | default(rhel9stig__ssg_default_var_account_disable_post_pw_expiration) }}
+rhel9stig__ssg_default_var_accounts_maximum_age_login_defs: '180'
+rhel9stig_var_accounts_maximum_age_login_defs: >-
+  {{ var_accounts_maximum_age_login_defs
+  | default(rhel9stig__ssg_default_var_accounts_maximum_age_login_defs) }}
+rhel9stig__ssg_default_var_accounts_minimum_age_login_defs: '1'
+rhel9stig_var_accounts_minimum_age_login_defs: >-
+  {{ var_accounts_minimum_age_login_defs
+  | default(rhel9stig__ssg_default_var_accounts_minimum_age_login_defs) }}
+rhel9stig__ssg_default_var_password_pam_unix_rounds: '100000'
+rhel9stig_var_password_pam_unix_rounds: >-
+  {{ var_password_pam_unix_rounds
+  | default(rhel9stig__ssg_default_var_password_pam_unix_rounds) }}
+rhel9stig__ssg_default_var_accounts_fail_delay: '4'
+rhel9stig_var_accounts_fail_delay: >-
+  {{ var_accounts_fail_delay
+  | default(rhel9stig__ssg_default_var_accounts_fail_delay) }}
+rhel9stig__ssg_default_var_accounts_max_concurrent_login_sessions: '10'
+rhel9stig_var_accounts_max_concurrent_login_sessions: >-
+  {{ var_accounts_max_concurrent_login_sessions
+  | default(rhel9stig__ssg_default_var_accounts_max_concurrent_login_sessions) }}
+rhel9stig__ssg_default_var_accounts_tmout: '600'
+rhel9stig_var_accounts_tmout: >-
+  {{ var_accounts_tmout
+  | default(rhel9stig__ssg_default_var_accounts_tmout) }}
+rhel9stig__ssg_default_var_user_initialization_files_regex: ^\.[\w\- ]+$
+rhel9stig_var_user_initialization_files_regex: >-
+  {{ var_user_initialization_files_regex
+  | default(rhel9stig__ssg_default_var_user_initialization_files_regex) }}
+rhel9stig__ssg_default_var_accounts_user_umask: '077'
+rhel9stig_var_accounts_user_umask: >-
+  {{ var_accounts_user_umask
+  | default(rhel9stig__ssg_default_var_accounts_user_umask) }}
 rsyslog_remote_loghost_address: logcollector
 sysctl_net_ipv6_conf_all_accept_ra_value: '0'
 sysctl_net_ipv6_conf_all_accept_redirects_value: '0'
@@ -86,32 +186,101 @@ sysctl_net_ipv4_conf_default_rp_filter_value: '1'
 sysctl_net_ipv4_icmp_echo_ignore_broadcasts_value: '1'
 sysctl_net_ipv4_icmp_ignore_bogus_error_responses_value: '1'
 sysctl_net_ipv4_tcp_syncookies_value: '1'
-var_networkmanager_dns_mode: default
-var_removable_partition: /dev/cdrom
+rhel9stig__ssg_default_var_networkmanager_dns_mode: default
+rhel9stig_var_networkmanager_dns_mode: >-
+  {{ var_networkmanager_dns_mode
+  | default(rhel9stig__ssg_default_var_networkmanager_dns_mode) }}
+rhel9stig__ssg_default_var_removable_partition: /dev/cdrom
+rhel9stig_var_removable_partition: >-
+  {{ var_removable_partition
+  | default(rhel9stig__ssg_default_var_removable_partition) }}
 sysctl_kernel_kptr_restrict_value: '1'
-var_selinux_policy_name: targeted
-var_selinux_state: enforcing
-var_postfix_root_mail_alias: change_me@localhost
-var_multiple_time_servers: 0.us.pool.ntp.mil
-var_time_service_set_maxpoll: '16'
-var_sshd_set_keepalive: '1'
+rhel9stig__ssg_default_var_selinux_policy_name: targeted
+rhel9stig_var_selinux_policy_name: >-
+  {{ var_selinux_policy_name
+  | default(rhel9stig__ssg_default_var_selinux_policy_name) }}
+rhel9stig__ssg_default_var_selinux_state: enforcing
+rhel9stig_var_selinux_state: >-
+  {{ var_selinux_state
+  | default(rhel9stig__ssg_default_var_selinux_state) }}
+rhel9stig__ssg_default_var_postfix_root_mail_alias: change_me@localhost
+rhel9stig_var_postfix_root_mail_alias: >-
+  {{ var_postfix_root_mail_alias
+  | default(rhel9stig__ssg_default_var_postfix_root_mail_alias) }}
+rhel9stig__ssg_default_var_multiple_time_servers: 0.us.pool.ntp.mil
+rhel9stig_var_multiple_time_servers: >-
+  {{ var_multiple_time_servers
+  | default(rhel9stig__ssg_default_var_multiple_time_servers) }}
+rhel9stig__ssg_default_var_time_service_set_maxpoll: '16'
+rhel9stig_var_time_service_set_maxpoll: >-
+  {{ var_time_service_set_maxpoll
+  | default(rhel9stig__ssg_default_var_time_service_set_maxpoll) }}
+rhel9stig__ssg_default_var_sshd_set_keepalive: '1'
+rhel9stig_var_sshd_set_keepalive: >-
+  {{ var_sshd_set_keepalive
+  | default(rhel9stig__ssg_default_var_sshd_set_keepalive) }}
 sshd_idle_timeout_value: '600'
 firewalld_sshd_zone: public
-var_rekey_limit_size: 1G
-var_rekey_limit_time: 1h
-var_sssd_certificate_verification_digest_function: sha512
-var_audit_backlog_limit: '8192'
-var_audit_failure_mode: '2'
-var_auditd_disk_error_action: halt
-var_auditd_disk_full_action: halt
-var_auditd_action_mail_acct: root
-var_auditd_admin_space_left_action: single
-var_auditd_admin_space_left_percentage: '5'
-var_auditd_max_log_file_action: rotate
-var_auditd_space_left_action: email
-var_auditd_space_left_percentage: '25'
-var_auditd_freq: '100'
-var_auditd_name_format: hostname|fqd|numeric
+rhel9stig__ssg_default_var_rekey_limit_size: 1G
+rhel9stig_var_rekey_limit_size: >-
+  {{ var_rekey_limit_size
+  | default(rhel9stig__ssg_default_var_rekey_limit_size) }}
+rhel9stig__ssg_default_var_rekey_limit_time: 1h
+rhel9stig_var_rekey_limit_time: >-
+  {{ var_rekey_limit_time
+  | default(rhel9stig__ssg_default_var_rekey_limit_time) }}
+rhel9stig__ssg_default_var_sssd_certificate_verification_digest_function: sha512
+rhel9stig_var_sssd_certificate_verification_digest_function: >-
+  {{ var_sssd_certificate_verification_digest_function
+  | default(rhel9stig__ssg_default_var_sssd_certificate_verification_digest_function) }}
+rhel9stig__ssg_default_var_audit_backlog_limit: '8192'
+rhel9stig_var_audit_backlog_limit: >-
+  {{ var_audit_backlog_limit
+  | default(rhel9stig__ssg_default_var_audit_backlog_limit) }}
+rhel9stig__ssg_default_var_audit_failure_mode: '2'
+rhel9stig_var_audit_failure_mode: >-
+  {{ var_audit_failure_mode
+  | default(rhel9stig__ssg_default_var_audit_failure_mode) }}
+rhel9stig__ssg_default_var_auditd_disk_error_action: halt
+rhel9stig_var_auditd_disk_error_action: >-
+  {{ var_auditd_disk_error_action
+  | default(rhel9stig__ssg_default_var_auditd_disk_error_action) }}
+rhel9stig__ssg_default_var_auditd_disk_full_action: halt
+rhel9stig_var_auditd_disk_full_action: >-
+  {{ var_auditd_disk_full_action
+  | default(rhel9stig__ssg_default_var_auditd_disk_full_action) }}
+rhel9stig__ssg_default_var_auditd_action_mail_acct: root
+rhel9stig_var_auditd_action_mail_acct: >-
+  {{ var_auditd_action_mail_acct
+  | default(rhel9stig__ssg_default_var_auditd_action_mail_acct) }}
+rhel9stig__ssg_default_var_auditd_admin_space_left_action: single
+rhel9stig_var_auditd_admin_space_left_action: >-
+  {{ var_auditd_admin_space_left_action
+  | default(rhel9stig__ssg_default_var_auditd_admin_space_left_action) }}
+rhel9stig__ssg_default_var_auditd_admin_space_left_percentage: '5'
+rhel9stig_var_auditd_admin_space_left_percentage: >-
+  {{ var_auditd_admin_space_left_percentage
+  | default(rhel9stig__ssg_default_var_auditd_admin_space_left_percentage) }}
+rhel9stig__ssg_default_var_auditd_max_log_file_action: rotate
+rhel9stig_var_auditd_max_log_file_action: >-
+  {{ var_auditd_max_log_file_action
+  | default(rhel9stig__ssg_default_var_auditd_max_log_file_action) }}
+rhel9stig__ssg_default_var_auditd_space_left_action: email
+rhel9stig_var_auditd_space_left_action: >-
+  {{ var_auditd_space_left_action
+  | default(rhel9stig__ssg_default_var_auditd_space_left_action) }}
+rhel9stig__ssg_default_var_auditd_space_left_percentage: '25'
+rhel9stig_var_auditd_space_left_percentage: >-
+  {{ var_auditd_space_left_percentage
+  | default(rhel9stig__ssg_default_var_auditd_space_left_percentage) }}
+rhel9stig__ssg_default_var_auditd_freq: '100'
+rhel9stig_var_auditd_freq: >-
+  {{ var_auditd_freq
+  | default(rhel9stig__ssg_default_var_auditd_freq) }}
+rhel9stig__ssg_default_var_auditd_name_format: hostname|fqd|numeric
+rhel9stig_var_auditd_name_format: >-
+  {{ var_auditd_name_format
+  | default(rhel9stig__ssg_default_var_auditd_name_format) }}
 
 # Per-control toggles — set any var to false to skip that OpenSCAP rule's remediation.
 # A rule that carries a DISA STIG id also follows <prefix>_<STIG_ID> (e.g. RHEL-09-215015 -> rhel9stig_RHEL_09_215015), so a customer
@@ -220,6 +389,7 @@ rhel9stig_audit_rules_privileged_commands_sudoedit: '{{ rhel9stig_RHEL_09_654155
 rhel9stig_audit_rules_privileged_commands_umount: '{{ rhel9stig_RHEL_09_654030 | default(true) }}'
 rhel9stig_audit_rules_privileged_commands_unix_chkpwd: '{{ rhel9stig_RHEL_09_654160 | default(true) }}'
 rhel9stig_audit_rules_privileged_commands_unix_update: '{{ rhel9stig_RHEL_09_654165 | default(true) }}'
+rhel9stig_audit_rules_privileged_commands_useradd: '{{ rhel9stig_RHEL_09_654176 | default(true) }}'
 rhel9stig_audit_rules_privileged_commands_userhelper: '{{ rhel9stig_RHEL_09_654170 | default(true) }}'
 rhel9stig_audit_rules_privileged_commands_usermod: '{{ rhel9stig_RHEL_09_654175 | default(true) }}'
 rhel9stig_audit_rules_sudoers: '{{ rhel9stig_RHEL_09_654215 | default(true) }}'
@@ -263,6 +433,7 @@ rhel9stig_configure_bind_crypto_policy: '{{ rhel9stig_RHEL_09_672050 | default(t
 rhel9stig_configure_crypto_policy: '{{ (rhel9stig_RHEL_09_215105 | default(true) | bool) and (rhel9stig_RHEL_09_672030 | default(true)
   | bool) }}'
 rhel9stig_configure_libreswan_crypto_policy: '{{ rhel9stig_RHEL_09_671020 | default(true) }}'
+rhel9stig_configure_openssl_crypto_policy: '{{ rhel9stig_RHEL_09_672055 | default(true) }}'
 rhel9stig_configure_usbguard_auditbackend: '{{ rhel9stig_RHEL_09_291025 | default(true) }}'
 rhel9stig_coredump_disable_backtraces: '{{ rhel9stig_RHEL_09_213085 | default(true) }}'
 rhel9stig_coredump_disable_storage: '{{ rhel9stig_RHEL_09_213090 | default(true) }}'
@@ -281,7 +452,7 @@ rhel9stig_dconf_gnome_disable_restart_shutdown: '{{ (rhel9stig_RHEL_09_271095 | 
 rhel9stig_dconf_gnome_disable_user_list: '{{ rhel9stig_RHEL_09_271115 | default(true) }}'
 rhel9stig_dconf_gnome_lock_screen_on_smartcard_removal: '{{ (rhel9stig_RHEL_09_271045 | default(true) | bool) and (rhel9stig_RHEL_09_271050
   | default(true) | bool) }}'
-rhel9stig_dconf_gnome_login_banner_text: '{{ rhel9stig_RHEL_09_171011 | default(true) }}'
+rhel9stig_dconf_gnome_login_banner_text: '{{ rhel9stig_RHEL_09_271011 | default(true) }}'
 rhel9stig_dconf_gnome_screensaver_lock_delay: '{{ rhel9stig_RHEL_09_271075 | default(true) }}'
 rhel9stig_dconf_gnome_screensaver_lock_enabled: '{{ (rhel9stig_RHEL_09_271055 | default(true) | bool) and (rhel9stig_RHEL_09_271060
   | default(true) | bool) }}'
@@ -302,10 +473,10 @@ rhel9stig_disable_host_auth: '{{ rhel9stig_RHEL_09_255080 | default(true) }}'
 rhel9stig_disable_users_coredumps: '{{ rhel9stig_RHEL_09_213095 | default(true) }}'
 rhel9stig_disallow_bypass_password_sudo: '{{ rhel9stig_RHEL_09_611145 | default(true) }}'
 rhel9stig_enable_authselect: true
+rhel9stig_enable_gpgcheck_for_all_repositories: '{{ rhel9stig_RHEL_09_214025 | default(true) }}'
 rhel9stig_ensure_epel_repos_disabled: '{{ rhel9stig_RHEL_09_215035 | default(true) }}'
 rhel9stig_ensure_gpgcheck_globally_activated: '{{ rhel9stig_RHEL_09_214015 | default(true) }}'
 rhel9stig_ensure_gpgcheck_local_packages: '{{ rhel9stig_RHEL_09_214020 | default(true) }}'
-rhel9stig_ensure_gpgcheck_never_disabled: '{{ rhel9stig_RHEL_09_214025 | default(true) }}'
 rhel9stig_ensure_redhat_gpgkey_installed: '{{ rhel9stig_RHEL_09_214010 | default(true) }}'
 rhel9stig_file_audit_tools_group_ownership: '{{ rhel9stig_RHEL_09_232225 | default(true) }}'
 rhel9stig_file_audit_tools_ownership: '{{ rhel9stig_RHEL_09_232220 | default(true) }}'
@@ -378,7 +549,7 @@ rhel9stig_file_permissions_ungroupowned: '{{ rhel9stig_RHEL_09_232250 | default(
 rhel9stig_file_permissions_var_log: '{{ rhel9stig_RHEL_09_232025 | default(true) }}'
 rhel9stig_file_permissions_var_log_audit: '{{ rhel9stig_RHEL_09_653090 | default(true) }}'
 rhel9stig_file_permissions_var_log_messages: '{{ rhel9stig_RHEL_09_232030 | default(true) }}'
-rhel9stig_fips_custom_stig_sub_policy: '{{ rhel9stig_RHEL_09_215105 | default(true) }}'
+rhel9stig_fips_custom_stig_sub_policy: true
 rhel9stig_firewalld_backend: '{{ rhel9stig_RHEL_09_251030 | default(true) }}'
 rhel9stig_firewalld_sshd_port_enabled: '{{ rhel9stig_RHEL_09_251035 | default(true) }}'
 rhel9stig_gnome_gdm_disable_automatic_login: '{{ rhel9stig_RHEL_09_271040 | default(true) }}'

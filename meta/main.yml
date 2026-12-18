@@ -2,31 +2,31 @@ galaxy_info:
   role_name: rhel9_stig
   namespace: stigready
   description: Ansible role for RHEL 9, generated from the DISA STIG for Red Hat Enterprise
-    Linux 9 profile in ComplianceAsCode SSG 0.1.82.
-  license: BSD-3-Clause
+    Linux 9 profile (V2R10) in ComplianceAsCode SSG 0.1.83.
+  license: MIT AND BSD-3-Clause
   min_ansible_version: '2.16'
   platforms:
-  - name: EL
-    versions:
-    - '9'
+    - name: EL
+      versions:
+        - '9'
   author: stigready
   company: StigReady
   galaxy_tags:
-  - ansible
-  - ansible-role
-  - compliance
-  - devsecops
-  - disa
-  - disa-stig
-  - hardening
-  - infrastructure
-  - openscap
-  - redhat
-  - rhel
-  - rhel9
-  - security
-  - stig
-  - stigforge
+    - ansible
+    - ansiblerole
+    - compliance
+    - devsecops
+    - disa
+    - disastig
+    - hardening
+    - infrastructure
+    - openscap
+    - redhat
+    - rhel
+    - rhel9
+    - security
+    - stig
+    - stigforge
   github_branch: main
   issue_tracker_url: https://github.com/stigready/rhel9-stig/issues
 dependencies: []

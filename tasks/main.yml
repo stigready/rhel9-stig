@@ -6,5 +6,24 @@
 
 - name: "StigForge apply rhel9_stig profile {{ stigforge_profile }}"
   ansible.builtin.import_tasks: "{{ stigforge_profile }}.yml"
-  ignore_errors: true
   tags: [stigforge, rhel9_stig]
+
+- name: "StigForge: count the rules that raised an error (rhel9_stig)"
+  ansible.builtin.set_fact:
+    stigforge_failed_rule_count: "{{ stigforge_failed_rules | default([]) | length }}"
+  tags: [always]
+
+- name: "StigForge: rules that raised an error and were NOT applied (rhel9_stig)"
+  ansible.builtin.debug:
+    msg: "WARNING: {{ stigforge_failed_rule_count }} STIG/CIS rule(s) failed and were NOT applied: {{ stigforge_failed_rules | join('; ') }}"
+  when: stigforge_failed_rule_count | int > 0
+  changed_when: stigforge_failed_rule_count | int > 0
+  tags: [always]
+
+- name: "StigForge: strict mode fails the run when any rule raised an error (rhel9_stig)"
+  ansible.builtin.fail:
+    msg: >-
+      {{ stigforge_failed_rule_count }} rule task(s) raised an error and were NOT applied (listed above).
+      stigforge_strict is true, so the run fails. Set stigforge_strict to false to finish the run and report them instead.
+  when: (stigforge_strict | default(false) | bool) and stigforge_failed_rule_count | int > 0
+  tags: [always]
